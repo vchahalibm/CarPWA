@@ -71,6 +71,7 @@ code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:14px}
   <a href="#wrong">When something goes wrong</a>
   <a href="#where">Where they run</a>
   <a href="#hooks">Webhooks</a>
+  <a href="#sangam">One Attention view with CamGen</a>
   <b>Reference</b>
   <a href="#say">Things you can say</a>
   <a href="#privacy">Privacy and manners</a>
@@ -243,7 +244,7 @@ code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:14px}
   <div class="card"><h4>👁 A card</h4><p>On the Agent screen and in the timeline, with <b>Check now</b> and <b>Watchers</b>.</p></div>
   <div class="card"><h4>A quiet notification</h4><p>A short note at the top, wherever you are. It never switches screens.</p></div>
   <div class="card"><h4>Said aloud</h4><p><b>When it's important</b> (the default), <b>Always</b> or <b>Never</b>, in the assistant's own voice: the 3D assistant waves, then speaks with its lips moving. Never while you're presenting or in a conversation.</p></div>
-  <div class="card"><h4>On your phone</h4><p>A card in DriveGen; when the phone is away, a notification through NaoMuseHive that says only “a watcher found something new”.</p></div>
+  <div class="card"><h4>On your phone</h4><p>A card in DriveGen; when the phone is away, a notification through the SangamServe hive that says only “a watcher found something new”.</p></div>
   <div class="card"><h4>The daily digest</h4><p>At 18:00, one card sums up what your watchers saw that day (written by the language model).</p></div>
   <div class="card"><h4>Quiet hours</h4><p>22:00–07:00: no notifications or voice. Cards and the digest still come.</p></div>
 </div>
@@ -309,15 +310,29 @@ code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:14px}
 <h2 id="where">Where they run</h2>
 <div class="two">
   <div class="card"><h4>This Mac</h4><p>In NaoMuse's agent browser, with your sign-ins. It always leaves one of the 3 browser slots free for what you ask.</p></div>
-  <div class="card"><h4>A Worker</h4><p>With a Worker in your mesh (<span class="path">Mesh › Workers</span>), the form has <b>Runs on</b>. A Worker is always on and keeps its own sign-ins. Its news comes back to your Mac sealed, and NaoMuseHive keeps it while the Mac sleeps. <b>Check now</b>, <b>Pause</b> and <b>Delete</b> reach it.</p></div>
+  <div class="card"><h4>A Worker</h4><p>With a Worker in your mesh (<span class="path">Mesh › Workers</span>), the form has <b>Runs on</b>. A Worker is always on and keeps its own sign-ins. Its news comes back to your Mac sealed, and the SangamServe hive keeps it while the Mac sleeps. <b>Check now</b>, <b>Pause</b> and <b>Delete</b> reach it.</p></div>
   <div class="card"><h4>Your phone</h4><p>DriveGen gets each piece of news as a card (untick <b>On my phone too</b> to stop). <span class="path">Settings › Assistant › Watchers</span> there shows your Mac's watchers, with Check now and Pause.</p></div>
 </div>
 <p><b>After an update or a restart</b>, watchers carry on by themselves: their first checks come within a minute, and what arrived while NaoMuse was off is told then. Paused ones (signed out, say) stay paused until you act on their card. <b>Closing NaoMuse's window</b> keeps it running in the menu bar, and watchers keep checking (a little less often while it's hidden); <b>Quit</b> (⌘Q) stops them. To have them running after you restart your Mac, tick <b>Start at login</b> in NaoMuse's menu-bar menu (it then starts hidden, with watchers running).</p>
 <p><b>Live</b> (in <i>How often</i>) keeps the page open in a hidden browser. The page itself says when the watched part changes, so you hear within a few seconds instead of on a schedule. That costs memory, so keep live watchers for chats, or put them on a Worker.</p>
 
 <h2 id="hooks">Webhooks</h2>
-<p><span class="path">On this Mac › A webhook</span> gives you an address on your NaoMuseHive. Whatever another service POSTs to it (a form, a shop's order notice, a home-automation event, up to 16 KB) becomes a 👁 card within seconds, even if it arrives while your Mac is asleep (it's kept for a week). The address is shown in the watcher's <b>Edit</b>. Anyone with the address can post to it, so share it only with the service that needs it.</p>
-<div class="warn"><b>Needs NaoMuseHive</b>Webhooks come in through your NaoMuseHive, which must be reachable from the internet for outside services. Without a bee, the webhook template says so.</div>
+<p><span class="path">On this Mac › A webhook</span> gives you an address on your SangamServe hive (your always-on SangamServe). Whatever another service POSTs to it (a form, a shop's order notice, a home-automation event, up to 16 KB) becomes a 👁 card within seconds, even if it arrives while your Mac is asleep (it's kept for a week). The address is shown in the watcher's <b>Edit</b>. Anyone with the address can post to it, so share it only with the service that needs it.</p>
+<div class="warn"><b>Needs SangamServe's hive</b>Webhooks come in through your SangamServe hive (join its mesh in Settings › Connections › Pipeline server). For outside services it must be reachable from the internet: your always-on SangamServe is. Without a hive, the webhook template says so. Your webhooks are listed in SangamServe › Hive.</div>
+
+<h2 id="sangam">One Attention view with CamGen</h2>
+<p><b>SangamServe</b> is the pipeline server app on your Mac. It reads nothing itself: CamGen and NaoMuse hand it what they capture, it describes each item with the model on your Mac, and places it with <i>your</i> Attention rules: <i>needs you</i>, <i>worth knowing</i> or the rest. Connect NaoMuse to it and your watchers' news goes through the same rules as CamGen's mail, Slack, X and news, and whatever needs you comes back here.</p>
+<div class="two">
+  <div class="card"><h4>1. Join SangamServe's mesh</h4><p>SangamServe owns your mesh now. In SangamServe open <b>Mesh and sites</b>. If this NaoMuse owns your mesh today, press <b>Make a take-over code</b>; otherwise make an invite for your space. In NaoMuse open <span class="path">Settings › Connections › Pipeline server</span>, paste it and press <b>Connect</b>. With a take-over code your devices stay in the mesh, SangamServe becomes its owner and this NaoMuse a member; SangamServe can remove any of them there.</p></div>
+  <div class="card"><h4>Your Attention rules</h4><p><span class="path">Pipeline server › Attention rules</span> lists your rules: switch one off, remove it, or add one (who it is from, what it mentions, which section, a tag). They are kept in your space on SangamServe, the same rules CamGen and SangamServe show, and nobody else's.</p></div>
+  <div class="card"><h4>A picture with each piece of news</h4><p>A watcher's form has <b>Keep a picture with each piece of news</b> (on for mail, chats and posts; off for news and pages). The part of the page it watches goes with the news, sealed in your space, so you can see how it looked where it came from.</p></div>
+  <div class="card"><h4>What comes back</h4><p>A <b>📥 Needs you</b> card on the Agent screen, a quiet toast, and the same news on your DriveGens. Each item is told once; the first connection only notes what is already there.</p></div>
+</div>
+<div class="two">
+  <div class="card"><h4>While this Mac is away</h4><p>A page watcher (a page and what to read there, no steps to click through) is also told to SangamServe. If NaoMuse is closed for a while, SangamServe runs it, from where NaoMuse got to, and gives it back when NaoMuse is open again. Watchers of mail and chats count as work: they stay on your own Macs.</p></div>
+  <div class="card"><h4>Away from home</h4><p>With your dark servers set up (<span class="path">Settings › Connections › Dark servers</span>), NaoMuse reaches SangamServe through your own relay when it can't reach it straight: sealed for the two of them, so the relay can't read it.</p></div>
+</div>
+<div class="warn"><b>Nothing is lost</b>When SangamServe can't be reached or is busy, what NaoMuse sends (news, pictures, rule changes) waits on this Mac and goes, in order, when it is back. The Pipeline server sheet says how many are waiting.</div>
 
 <h2 id="say">Things you can say</h2>
 <div class="two">
@@ -329,7 +344,7 @@ code{background:var(--code);padding:1px 5px;border-radius:5px;font-size:14px}
 <h2 id="privacy">Privacy and manners</h2>
 <ul>
   <li>Watchers read with your sign-ins on your own Mac or Worker. What they see, their history and their CSV files stay there. Only the news itself goes to your own devices, sealed.</li>
-  <li>NaoMuseHive never sees what your watchers found. A phone notification says only “a watcher found something new”. Webhooks are the exception: what an outside service posts reaches the bee as it was sent.</li>
+  <li>The SangamServe hive never sees what your watchers found. A phone notification says only “a watcher found something new”. Webhooks are the exception: what an outside service posts reaches the bee as it was sent.</li>
   <li>Watchers that act on things ask first. Password, payment and one-time-code fields are never recorded or typed.</li>
   <li>Be gentle with sites: checks have a little randomness, failures back off, and the X templates check every 30 minutes to start with. Some sites' terms don't allow automated reading; whether to watch them is your choice.</li>
 </ul>

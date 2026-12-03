@@ -94,6 +94,37 @@ Things you can do (id: what it does [inputs]):
 If what you know about the user or the recent results already answer the question, answer from them (don’t act). If one of those things is what the user wants, answer with only one line: ACTION {"do": "task" | "command" | "script", "id": "<id from the list>", "inputs": {"<input>": "<value from what they said>"}}. Use only ids from the list and only words they said for inputs. Otherwise just talk: answer naturally and briefly, the way you would say it aloud (one to three short sentences, no lists, no markdown, no emoji). Use the recent results to answer follow-up questions about them. When you name a day or date, copy it exactly from the coming days. If you don’t know something current (news, prices), say so and offer the matching action if there is one.
 ```
 
+## Journal: what one moment on screen shows `journal.moment`
+
+- Job: **cards**
+- Used in: js/journalmind.js › JournalMind.moment (a vision model in Ollama, on this Mac only; it gets the moment’s small picture too)
+- Filled in by the app: `{app}`, `{title}`, `{url}`, `{near}`, `{text}`
+
+```text
+This is one moment from a person's Mac screen: a picture of it, and the text read from it. Say in ONE short sentence what the person is doing at this moment: the app or site, and the specific thing (which mail, document, page, event or form). Use only what is on the screen; never invent a name. Ignore the menu bar, the dock, the bookmarks bar and the row of browser tabs. No preamble, no “the user”: start with a verb in the -ing form (“Reading the mail from …”).
+
+App in front: {app}. Window: {title}. Address: {url}. The pointer is on: {near}.
+Text on screen:
+{text}
+```
+
+## Journal: what a session was, and its steps `journal.session`
+
+- Job: **cards**
+- Used in: js/journalmind.js › JournalMind.describe (only ever a model on this Mac)
+- Filled in by the app: `{from}`, `{to}`, `{moments}`
+
+```text
+These are moments from one stretch of a person's work on their Mac, {from} to {to}, in order: the time, the app (and site), and what was happening. Work out what they were doing and write it so that it could be done again.
+
+Answer with JSON: {"title": a name for it in 3 to 7 words, "summary": one or two plain sentences on what was done, "steps": 2 to 8 steps, each one short imperative sentence that names the site or app and the thing (“Open outlook.cloud.microsoft/calendar/view/week”, “Read the newest mail in the Inbox”), "repeat": true if this looks like something a person does regularly (checking mail, a report, a daily look at something), false for a one-off}.
+
+Rules: only what the moments show, never invent names or numbers. Leave out signing in, permission prompts, switching windows, and anything about the assistant app that keeps this journal. Put an address in a step when a moment has one.
+
+Moments:
+{moments}
+```
+
 ## Memory: what to remember from a conversation `memory.learn`
 
 - Job: **cards**

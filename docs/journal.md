@@ -101,11 +101,45 @@ at): enough to recognise a routine and write it as steps for the agent (open thi
 does not record clicks or typing, so it can't replay a session by itself. Phase 4's "Show me once" (Teach me)
 fills that in for steps that need exact clicks.
 
+## What is built (phases 2 and 3, first cut): what the moments were
+
+`js/journalmind.js`. On a session in the journal, **What was I doing?**:
+
+1. picks the session's key moments (the first in each app and place, and where the pointer moved on to other words; 14
+   at most);
+2. has **Qwen3-VL 8B** (Ollama, on this Mac) say in a sentence what each shows, from its small picture and its text
+   with what every moment repeats (menu bar, bookmarks) taken out; with no vision model, a rougher line from the app,
+   the window, the address and the words pointed at;
+3. has the language model (only ever one on this Mac: `LLM.ask(…, { onDevice: true })`) name the session, sum it up,
+   and write its steps;
+4. shows that to the owner, who corrects the steps and says they are right. Alike sessions on two different days show
+   as **Looks like a routine**. **Make it a task** gives the confirmed steps to the task builder, whose check run shows
+   whether they work.
+
+Measured on the real recording (29 moments, 10 looked at): 92 s in all; the moments' sentences were right; the steps
+followed the recording ("Split the Availability column in OpenRefine by a separator", "Add a new column named
+Publication date using the GREL expression language").
+
+**Clicks, typing, and where a learnt task runs** (the judgement):
+
+- *Seeing clicks and keys.* With macOS's Accessibility (or Input Monitoring) permission, a listen-only event tap sees
+  every click, scroll and key in every app and any browser, with its place and time. What was clicked comes from the
+  words under it (kept already as `near`) or from the Accessibility tree (role and name of the element; native apps and
+  Chrome, Safari, Firefox expose their pages there). So yes, it can be captured outside the agent browser.
+- *Typed text is the line not to cross by keys*: a key tap is a key logger and takes passwords with it. Typed text is
+  better read from the screen after it was typed (the field's text in the next moment), never from secure fields.
+- *Replaying is the weak part.* Playing clicks back at screen positions in someone else's browser or a Mac app breaks
+  when a window moves or a page changes. What holds: web steps in the agent browser (an address, then elements found
+  by their words), Mac apps by AppleScript or Shortcuts where they have them, and clicking by sight (find the words,
+  click there) only as the last resort.
+- *So, two steps*: (1) watch visually, describe, write the steps, the owner corrects and confirms them; (2) build a
+  real task from the confirmed steps and run its check; where a step can't be worked out, "Show me once" (Teach me)
+  records just that step. Confirming before running is on purpose: reading steps costs a minute, a wrong run costs more.
+
 ## What comes next
 
-2. **Describe.** While the Mac is idle (and on power), Qwen3-VL 8B describes moments from their picture and text: not
-   every one (1,500 × 5 s is two hours) but the first of each run in an app or window and those where the pointer
-   acted; the rest inherit. The description joins the record; the picture can then go.
+2. **Describe by itself.** Today a session is described when the owner asks. Next: while the Mac is idle (and on
+   power), each finished session, so routines turn up without asking.
 3. **Mine.** Sessions → a description each → repeats (by meaning, EmbeddingGemma, and by day and time) → a routine card
    with its evidence (the moments, with pictures while they last), its steps, and what varies (found by comparing the
    repeats, its own step: the first experiment missed it). The owner confirms or corrects every card.

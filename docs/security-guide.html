@@ -170,7 +170,7 @@
 <tr><td><b>Dark relay</b></td><td>Oracle, behind the door</td><td>Nothing to open: the apps use it on their own once the code is pasted. Settings › Connections › Dark servers says <b>Relay up</b>.</td><td>The <code>SGD1…</code> code in each device; a device in your mesh</td></tr>
 <tr><td><b>Cloud Node-RED</b></td><td>Oracle, behind the cloud gate</td><td>NaoMuse › Settings › Connections › Dark servers › <b>Open</b> beside Cloud Node-RED, then log in.</td><td>A device in your mesh; <code>admin</code> + the cloud password</td></tr>
 <tr><td><b>Home Node-RED</b></td><td>This Mac, behind the home gate (<code>http://192.168.1.23:8030</code>)</td><td>The same, <b>Open</b> beside Home Node-RED. Only on your home network: from outside, use the cloud Node-RED, which reaches home through the link.</td><td>On the home Wi-Fi; <code>admin</code> + the home password</td></tr>
-<tr><td><b>NaoMuseHive</b></td><td>This Mac (<code>http://192.168.1.17:8840</code>)</td><td>Add it once: Settings › Connections › NaoMuseHive › + Add. Then the apps use it on their own.</td><td>Its admin code (printed by the installer; <code>docker logs studiogbee</code>)</td></tr>
+<tr><td><b>The hive</b></td><td>Your always-on SangamServe (its <code>/hive</code>), or SangamServe on this Mac</td><td>Comes with joining SangamServe's mesh. Its dashboard: SangamServe › Hive.</td><td>None: devices sign in with their mesh keys, checked against SangamServe's roster</td></tr>
 <tr><td><b>The Oracle machine</b></td><td>130.210.34.116</td><td><code>ssh naomuse-a1</code>. Status: <code>naomuse-install --status</code>, tests: <code>--test</code>.</td><td>Your SSH key (in the Keychain)</td></tr>
 </table></div>
 

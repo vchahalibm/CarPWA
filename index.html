@@ -198,6 +198,12 @@
       <div class="app-body scroll" id="meshBody"></div>
     </section>
 
+    <!-- Attention (js/sangam.js view(): the shared <sangam-attention>, from SangamServe) -->
+    <section class="view" id="view-attention">
+      <header class="app-header"><h1>Attention</h1></header>
+      <div class="app-body scroll"><div class="se-note" id="attentionNote" hidden></div><sangam-attention id="attentionView" no-title hours="96" class="nm-attention"></sangam-attention></div>
+    </section>
+
     <!-- Placeholder -->
     <section class="view" id="view-placeholder">
       <header class="app-header"><h1 id="phTitle">App</h1></header>
@@ -326,7 +332,11 @@
 <script src="js/chat.js"></script>
 <script src="js/memory.js"></script>
 <script src="js/journal.js"></script>
+<script src="js/journalmind.js"></script>
+<script src="vendor/bobworks/pipeline.js"></script>
+<script src="vendor/bobworks/attention-view.js"></script>
 <script src="js/watch.js"></script>
+<script src="js/sangam.js"></script>
 <script src="js/watchtpl.js"></script>
 <script src="js/mapwatch.js"></script>
 <script src="js/lookahead.js"></script>

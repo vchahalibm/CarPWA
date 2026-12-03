@@ -27,7 +27,7 @@
 <body>
 <main>
 <h1>The installer: everything that runs in containers</h1>
-<p class="mut"><code>naomuse-install</code> sets up what runs in containers: on your Mac, NaoMuseHive, home Node-RED behind its dark gate and the Worker image; on your Oracle machine, the dark relay, TURN and the cloud Node-RED. One file, nothing to install first. It checks the Mac, says what can and can't run there and why, lets you choose, then installs, starts and tests.</p>
+<p class="mut"><code>naomuse-install</code> sets up what runs in containers: on your Mac, home Node-RED behind its dark gate and the Worker image; on your Oracle machine, the dark relay, TURN and the cloud Node-RED. One file, nothing to install first. It checks the Mac, says what can and can't run there and why, lets you choose, then installs, starts and tests.</p>
 
 <ul class="toc">
   <li><a href="#what">1. What it sets up</a></li>
@@ -49,7 +49,6 @@
 <div class="wrap"><table>
 <tr><th>Part</th><th>What it is</th><th>Where it runs</th></tr>
 <tr><td><b>NaoMuse</b> (the Mac app)</td><td>Installed or updated from GitHub, from the same signed feed the app updates itself from: nothing is installed that its publisher didn't sign. Your settings, sign-ins and memory are kept.</td><td>This Mac, in Applications</td></tr>
-<tr><td><b>NaoMuseHive</b></td><td>Your own always-on hive: a request waits there while a Mac is away, and the answer comes back when it's on again. It only sees sealed messages.</td><td>This Mac, port 8840</td></tr>
 <tr><td><b>Home Node-RED</b></td><td>Flows for your cameras and switches (ffmpeg included), behind a gate that only NaoMuse can open, with a login of its own as a second lock. Once there's an Oracle machine, a narrow link lets the cloud Node-RED ask it for the things you list, and nothing else.</td><td>This Mac; the gate on port 8030, Node-RED itself has no port</td></tr>
 <tr><td><b>NaoMuse Worker</b></td><td>Its image, downloaded now so Mesh › Workers starts one at once.</td><td>This Mac</td></tr>
 <tr><td><b>Oracle machine</b></td><td>The dark relay, TURN, the cloud Node-RED and its gate, behind one TLS door. Built on your Mac, sent over SSH, started there.</td><td>Your free Oracle VM (stack/ORACLE.md)</td></tr>
@@ -80,9 +79,6 @@ chmod +x naomuse-install
         already here and running: used as it is
     [ ] NaoMuse (the Mac app)
         up to date (0.19.0); it updates its web files by itself · tick to install it afresh
-  ┃ [✓] NaoMuseHive
-  ┃     your own always-on hive: carries messages and wake-ups between your devices
-  ┃     port 8840, about 60 MB of memory
     [✓] Home Node-RED
         flows for your cameras and switches, behind a gate only NaoMuse can open; ffmpeg included
         with its gate (8030) · asks for your mesh fingerprint next
@@ -129,7 +125,6 @@ chmod +x naomuse-install
 <h2 id="home">7. Home Node-RED, after installing</h2>
 <ol>
   <li><code>naomuse-install --code</code> prints a code. Paste it in NaoMuse › <b>Settings › Connections › Dark servers</b>. Before there's an Oracle machine it holds only the home gate.</li>
-  <li>NaoMuseHive: <b>Settings › Connections › NaoMuseHive › + Add a NaoMuseHive</b>, with the address and admin code the last screen shows (with no mesh yet, Mesh › Create a mesh first; with one, nothing to do).</li>
   <li><b>Open</b> beside <i>Home Node-RED</i>: your browser goes through the gate (the link works once) to Node-RED's login. The user is <code>admin</code>; the password comes from <code>naomuse-install --passwords</code>.</li>
   <li>What Oracle may ask home to do goes in <code>~/StudioGen-update-keys/dark/home/capabilities.json</code>: one entry per thing, by name. Run the installer again after changing it. Flows for a switch and a camera still: stack/ORACLE.md, Part 4.</li>
 </ol>
@@ -186,7 +181,7 @@ chmod +x naomuse-install
 <p>Run it again and choose <b>Uninstall</b>. It lists what it finds (not just what it remembers), each with what removing it means; what isn't here is greyed out:</p>
 <div class="wrap"><table>
 <tr><th>Part</th><th>Removed</th><th>Ticked at first</th></tr>
-<tr><td>NaoMuseHive, Home Node-RED</td><td>Their containers, images and networks</td><td>Yes</td></tr>
+<tr><td>Home Node-RED, and an old NaoMuseHive (retired) if one is still here</td><td>Their containers, images and networks</td><td>Yes</td></tr>
 <tr><td>NaoMuse Worker</td><td>The image, and the Workers made from it</td><td>Yes</td></tr>
 <tr><td>Oracle machine's servers</td><td>Over SSH: its containers, images and <code>~/naomuse</code> there. The VM itself stays: delete it in Oracle's console</td><td>No</td></tr>
 <tr><td>Their data</td><td>Your flows, the hive's data, Workers' sign-ins (Docker volumes). Can't be undone</td><td>No</td></tr>

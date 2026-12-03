@@ -70,7 +70,7 @@
  With no Mac reachable: open data on the phone (OSRM, Overpass, Open-Meteo) for the basics, no Google
 </pre>
 <ul>
-  <li><b>Both places, as decided.</b> The <b>phone</b> knows where you are; the <b>Mac</b> (NaoMuse's agent browser) is what can read Google Maps. While you drive, DriveGen sends your position and route to your own NaoMuse every half minute or so (through the mesh: a direct link, the relays, or NaoMuseHive; sealed; own devices only). The Mac runs the watchers, reads Google Maps, and sends the news back to the phone, which shows and speaks it.</li>
+  <li><b>Both places, as decided.</b> The <b>phone</b> knows where you are; the <b>Mac</b> (NaoMuse's agent browser) is what can read Google Maps. While you drive, DriveGen sends your position and route to your own NaoMuse every half minute or so (through the mesh: a direct link, the relays, or the SangamServe hive; sealed; own devices only). The Mac runs the watchers, reads Google Maps, and sends the news back to the phone, which shows and speaks it.</li>
   <li><b>Before you leave</b> (leave-by, a planned trip), the Mac works alone from your calendar and your places (Settings › Location › Your place today; home and work places are added in phase 1).</li>
   <li><b>No Mac reachable</b> (away from home without a link): the phone falls back to open data for traffic-free basics (fuel stations and towns from Overpass, weather from Open-Meteo, the route from OSRM). Traffic, accidents and ratings need Google, so those wait until the Mac is back, and the phone says so once.</li>
   <li><b>A Worker</b> (always on) can run them too, so they work while the Mac sleeps.</li>
@@ -105,10 +105,10 @@
 
 <h2 id="privacy">7. Privacy, manners and limits</h2>
 <ul>
-  <li>Your position only goes between <b>your own devices</b>, sealed (the mesh's pairwise keys); NaoMuseHive never sees it. It isn't kept: the latest position and the route only, gone when you stop.</li>
+  <li>Your position only goes between <b>your own devices</b>, sealed (the mesh's pairwise keys); the SangamServe hive never sees it. It isn't kept: the latest position and the route only, gone when you stop.</li>
   <li>Google sees the searches the agent browser makes from your Mac (your route's places), as it would if you used Google Maps yourself.</li>
   <li>Gentle on Google: one directions read every few minutes per drive, places only every 10 km, nothing while parked; a robot check pauses them and asks you, as for other watchers.</li>
-  <li>Limits: the phone needs data and the Mac (or a Worker) must be reachable for Google's data; NaoMuseHive keeps news while the phone is briefly out of coverage.</li>
+  <li>Limits: the phone needs data and the Mac (or a Worker) must be reachable for Google's data; the SangamServe hive keeps news while the phone is briefly out of coverage.</li>
 </ul>
 
 <h2 id="lookahead">Lookahead (phase 2, built 3 November)</h2>

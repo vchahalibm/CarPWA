@@ -78,45 +78,41 @@ Everything under `js/`, `css/`, `index.html`, `presenter.html`, `samples/`, `ico
 
 ## Publishing from this Mac
 
-The source lives on this Mac and nowhere else. What runs is built here and pushed to the public repository
-**vchahalibm/CarPWA**, which installed apps already use: GitHub Pages serves DriveGen from its main branch, the update
-feed is its `updates` release, and big files come from its tags. Nothing had to move or be renamed.
+Publishing is **PublishApps** (Bobworks/PublishApps: PublishApps.app and `publish-apps`), the one build-and-publish
+tool for every app and server, with NaoMuse as its `naomuse` profile
+(`~/Library/Application Support/PublishApps/profiles/naomuse.json`). `node tools/release/PublishApps.mjs` hands over to
+it with the same options. The source lives on this Mac and nowhere else; what runs is built here and pushed to the
+public repository **vchahalibm/CarPWA**: GitHub Pages serves DriveGen from its main branch, the update feed is its
+`updates` release, big files come from its tags.
 
 ```
-node tools/release/PublishApps.mjs                 everything that changed: the web app, the Mac app, the images
-node tools/release/PublishApps.mjs --dry           build and check everything, push nothing
-node tools/release/PublishApps.mjs --only web      just one: web, mac, hive, worker (comma-separated for several)
-node tools/release/backup.mjs --upload             a locked copy of the source, kept in the public repo
+publish-apps check naomuse                 what a run would do, what is missing, the package rules
+publish-apps naomuse --dry                 build and check everything, push nothing (kept in builds/w<version>/)
+publish-apps naomuse [--only web,mac]      build, check, ask, publish
+node tools/release/PublishApps.mjs …       the same from here (--mac/--worker/--installer: build it anyway)
 ```
 
-It prints a plan first (what it will build, and why the rest is skipped), runs the checks, builds, asks before
-pushing, then checks the feed and the website really changed. The Mac app builds only when `desktop/package.json`'s
-version isn't published yet; the NaoMuseHive image (ghcr.io/vchahalibm/naomusehive) only when bee/ changed since its
-last tag (`hive-v<version>`), the Worker image (ghcr.io/vchahalibm/studiogen-worker) only when what it's built from
-changed since `worker-v<version>`. Images are built for both kinds of processor and need a token that may publish
-packages, once: `gh auth refresh -s write:packages`. How often to publish is up to you: nothing runs by itself.
-On "minified and obfuscated": what ships is minified (comments gone, local names shortened, one long line), not
-obfuscated. That makes it a chore to read, not impossible; see the note on keeping valuable logic off the device.
-
-- **It builds from the last commit**, in a throwaway worktree, so your working tree is never minified and what ships is
-  what you committed. It refuses to run with uncommitted changes.
-- **The checks run first** (the ones CI used to run: the code parses, phrases, watchers, map watchers, lookahead,
-  MuseTester's coverage, the names, the Handbook, the packaged desktop files, the manifest). A failure publishes nothing.
-- **What goes out**: the web app, practice sites, script library, vendor files and guides, with the app's own JavaScript
-  minified (`tools/release/dist.mjs`). Never desktop/, tools/, tests/, bee/, worker/, CLAUDE.md or the try-it-out list.
-- **The Mac app** is built here by electron-builder and signed with the certificate in your login keychain, so every
-  version keeps the same identity. It is built only when `desktop/package.json`'s version isn't in the published feed
-  yet (or `--mac`). The DMGs go to a `v<version>` release.
-- **The feed** is signed here with `~/StudioGen-update-keys/update-private.pem`. With no Mac build, the published shell
-  entry is kept (`PREV_UPDATE`), so a web-only release needs no build at all.
-- **Update numbers** continue above the old CI runs (they reached 149, so these start at 1000).
-- **There is no CI.** The checks are the publish script's first step; run them yourself any time with the same commands.
-- **Pushing source is blocked**: the remote is named `public-dist-do-not-push` and `.githooks/pre-push` refuses. The
-  publish script pushes from its own copy.
-- **Backup.** The Mac is the only place the source exists, so `backup.mjs --upload` puts an encrypted bundle of every
-  branch and commit in the public repo's `backup` release. It is AES-256 with a slow key derivation, so it is only noise
-  to anyone else. The passphrase is `~/StudioGen-update-keys/backup-pass.txt`: **keep a copy in your password manager**,
-  because nothing can open the backup without it. Restore with
-  `node tools/release/backup.mjs --restore <file.enc> <new folder>`.
+- **It builds from the last commit**, in a throwaway worktree: your folder is never minified, what ships is what you
+  committed, and changed tracked files stop it (files git doesn't track are left out).
+- **The checks run first** (docs/publishapps-guide.html § The checks); a failure publishes nothing.
+- **The web code is minified and obfuscated** by PublishApps' own locked terser and javascript-obfuscator (js/, bridge/,
+  vendor/bobworks/, vendor/sdt-visual/; sw.js minified only); the desktop app's code is minified. `tools/release/dist.mjs
+  public` then copies what the site needs (never desktop/, tools/, tests/, worker/, CLAUDE.md or the try-it-out list).
+- **The guard** looks at everything before it is pushed: no source in the site, every own JavaScript file minified and
+  obfuscated, no keys or tokens, nothing of the installer's, relay's or stack's source in the Worker image.
+- **The package rules** are checked before anything is built: installs with `--ignore-scripts`, no npx, lockfiles,
+  images pinned by digest.
+- **The Mac app** is built by electron-builder and signed with the certificate in your login keychain, only when
+  `desktop/package.json`'s version isn't in the published feed (or `--force mac`). The DMGs go to a `v<version>` release.
+- **The feed** is packed by `tools/release/make-update.mjs pack` and signed by PublishApps with the key in your Keychain
+  (`naomuse-update-key`). With no Mac build, the published shell entry is kept (`PREV_UPDATE`); a web release whose code
+  needs a newer shell than the published one is refused (build the Mac app too). Files go first, `update.json` last;
+  files it no longer names are removed.
+- **Update numbers** continue above the old CI runs (they reached 149, so these started at 1000).
+- **NaoMuseHive is retired** (SangamServe is the hive): there is no hive image. The Worker image is built when what it
+  is built from changed since its `worker-v<version>` tag.
+- **Pushing source is blocked**: the remote is named `public-dist-do-not-push` and `.githooks/pre-push` refuses.
+  PublishApps pushes the built site from its own copy.
+- **The source's backup** stays off GitHub: `node tools/release/backup.mjs` makes an encrypted copy here; keep it on a drive. It is never uploaded.
 - **What was already public stays public.** The repository's history still holds the source as it was until November
-  2026; that cannot be recalled. From here on, only the built app is pushed.
+  2026; that cannot be recalled. From then on, only the built app is pushed.

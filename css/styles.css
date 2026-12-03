@@ -1526,6 +1526,8 @@ table.bench small{color:var(--text-2)}
 .dl-step>div:last-child{max-width:420px;font-size:17px;line-height:1.45}
 .dl-qr{width:min(70vw,62vh,520px);aspect-ratio:1;background:#fff;border-radius:16px;padding:14px;box-sizing:border-box}.dl-qr svg{width:100%;height:100%;display:block}
 .dl-cam{width:min(80vw,56vh,560px);aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#000}.dl-cam video{width:100%;height:100%;object-fit:cover}
+.mws-cam{position:relative}.mws-cam canvas:not(.mws-line){width:100%;height:100%;object-fit:cover}.mws-line{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mws-say{font-size:20px;font-weight:600;margin:0 0 10px}.mws-bar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);overflow:hidden;margin-bottom:12px}.mws-bar i{display:block;height:100%;width:0;background:var(--accent)}
 .dl-n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-weight:700;margin:6px 0 2px}
 .rl-list{padding-left:20px;margin:8px 0}.rl-list li{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid rgba(127,127,127,.15)}.rl-list li>div{flex:1;display:flex;flex-direction:column;min-width:0}.rl-list .se-note{overflow:hidden;text-overflow:ellipsis}
 
@@ -1838,5 +1840,14 @@ table.bench small{color:var(--text-2)}
 .ag-chat p.it{align-self:flex-start;background:var(--surface-2);color:var(--text);border-bottom-left-radius:6px}
 .ag-chat .link-btn{align-self:center;font-size:13px}
 /* Settings › Assistant › Memory (js/memory.js) */
-.sheet-card:has(.jr-wide){width:min(820px,100%)}.jr-list{max-height:52vh}.jr-row{width:100%;text-align:left;color:inherit;font:inherit;min-height:56px}.jr-ses{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0 2px;position:sticky;top:0;background:var(--glass-strong)}.jr-pic{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:8px 0}.jr-text{font-size:13px;line-height:1.5;max-height:30vh;overflow:auto;overflow-wrap:anywhere}.jr-sep{color:var(--text-2)}
+.sheet-card:has(.jr-wide){width:min(820px,100%)}.jr-list{max-height:52vh}.jr-row{width:100%;text-align:left;color:inherit;font:inherit;min-height:56px}.jr-ses{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 0 2px;position:sticky;top:0;background:var(--glass-strong)}.jr-pic{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:8px 0}.jr-text{font-size:13px;line-height:1.5;max-height:30vh;overflow:auto;overflow-wrap:anywhere}.jr-sep{color:var(--text-2)}.jr-desc{flex-basis:100%;font-size:13px;line-height:1.4;padding:2px 0 6px}.jr-routines{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:6px 0 10px}#jmSteps{width:100%;font:inherit;line-height:1.5}
 .mem-list{max-height:46vh;overflow:auto;margin:8px 0}.mem-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* Attention (the shared view, vendor/bobworks/attention-view.js), in NaoMuse's colours */
+.nm-attention { --sa-panel: var(--surface); --sa-ink: var(--text); --sa-dim: var(--text-2); --sa-line: var(--sep); --sa-accent: var(--accent); --sa-chip: var(--surface-2); display: block; padding: 4px 18px 28px; }
+
+/* SangamServe's screens from another Mac (js/sangam.js openScreens): over everything, its own page in a frame */
+.sg-screens { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: var(--bg, #111); }
+.sg-screens-bar { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid rgba(127,127,127,.25); }
+.sg-screens-bar span { flex: 1; opacity: .7; font-size: 13px; }
+.sg-screens iframe { flex: 1; width: 100%; border: 0; background: #fff; }

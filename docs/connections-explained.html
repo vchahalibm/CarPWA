@@ -45,8 +45,9 @@
   <li><a href="#phrase">8. Your own secret phrase</a></li>
   <li><a href="#change">9. Changing the secret: you're in control</a></li>
   <li><a href="#test">10. Checking that it works</a></li>
-  <li><a href="#files">11. Where this lives in the code</a></li>
-  <li><a href="#words">12. Word list</a></li>
+  <li><a href="#room">11. A room without a network</a></li>
+  <li><a href="#files">12. Where this lives in the code</a></li>
+  <li><a href="#words">13. Word list</a></li>
 </ul>
 
 <h2 id="what">1. What it does</h2>
@@ -206,11 +207,26 @@ On the phone, Settings › Connections shows when the secret last changed.</div>
 </ul>
 <p>The people who build the app also test it in a <b>pretend-network lab</b> with pretend front doors (friendly, strict, ones that block things), plus a test every night between computers in different places on the real internet.</p>
 
-<h2 id="files">11. Where this lives in the code</h2>
+<h2 id="room">11. A room without a network</h2>
+<p>Sometimes there is no network at all: no Wi-Fi, no phone signal, or a place where you don't want one. Your devices can still work together if they're in the same room. They <b>look</b> at a TV and <b>talk</b> by sound.</p>
+<figure><img src="img/room/studio.jpg" alt="The room on the TV: moving colour codes in the top corners, what is happening in the middle, the devices, and the flow from intent to action along the bottom" style="max-width:100%;border-radius:12px"></figure>
+<ol>
+  <li><b>The TV</b> is driven by a Mac (Settings › Connections › Room without a network › <b>Be the TV</b>), with an HDMI cable or <b>AirPlay screen sharing</b>. AirPlay goes straight from the Mac to the TV; nobody else needs a network. The TV shows the room: two corners of <b>moving colour codes</b> carry the messages, the middle says what is happening, and the bottom shows each request going from <b>intent</b> to <b>asking</b>, <b>thinking</b> and <b>action</b>, with the device doing each part.</li>
+  <li><b>Your phones and iPads</b> press <b>Join a room</b> and point their camera at the TV. They answer with short <b>chirps</b> (a few seconds of sound). Each device works things out on its own and sends only the result, so very little has to travel.</li>
+  <li><b>Something bigger</b> (a picture, a long summary) is too much for sound: the device shows its own moving codes on its screen, for the TV Mac's camera or another device facing it.</li>
+  <li><b>No TV?</b> Any device can be the room (<b>Be the room</b>): the others face its screen.</li>
+</ol>
+<div class="card safe">🔐 <b>Who gets in.</b> Devices of your mesh join by themselves: each one signs its hello with its own mesh key, and the TV checks it against the member list it already keeps, so no internet is needed. A <b>guest</b> gets a 4-digit code on its screen and on the TV; let it in on the Mac if they match. The guest's device also checks, on its own, that the TV received <i>its</i> key and not someone else's. Nobody in the room can change what the TV shows, so this check can't be faked. Everything said in the room is locked with the room's key.</div>
+<div class="card tip">📏 <b>Room check.</b> On each device, <b>Room check</b> tells you whether the camera reads the TV and how sharply ("move about 20% closer"), and whether the TV heard it. Where the camera allows it, the device sets its own zoom and focus. If a camera struggles (AirPlay's compression softens fine codes), the TV makes its codes coarser by itself. <b>Try it here</b> runs a whole room inside one window, to check the app is ready.</div>
+<div class="card tip">🎬 <b>Two demos</b> (the room's controls on the TV Mac › Demo). Spare devices show made-up feeds: open <code>labs/room-demo/feeds.html</code> on each (a doorbell camera, an inbox, a news feed; a real video file can stand in for the doorbell). After joining, a phone or iPad turns its camera to one (Room › <b>My camera watches</b>): the screen model on the device (download it once with a network: Settings › Scripts › Screen understanding) reads what's new and says it as a short fact. <b>Incident desk</b>: a parcel at the door, porch thefts in the news, a neighbour at home → the TV asks your phone “Ask Ravi next door to take the parcel in?”; on Yes the phone drafts the message (with Muse Coach on Android) and the iPad shows the note. <b>Offline war room</b>: a supplier's delay, a customer's Friday deadline, air freight, a spare shift → a brief on the TV, one question, and one action for each device. Each action goes to whichever device can do it. Tick “Let this Mac’s model decide” to have the model on the Mac decide instead of the demo's rules.</div>
+<p>The sound has three settings: <b>Normal</b> (works with some noise, a few metres), <b>Loud room</b> (slower, works even when the room is louder than the chirp) and <b>Near-silent</b> (hard to hear, for quiet rooms; shorter reach). Open the room once with a network so its files stay on the device.</p>
+
+<h2 id="files">12. Where this lives in the code</h2>
 <p class="mut">For the curious (and future programmers!). Each file is one piece of the puzzle.</p>
 <div class="wrap"><table><thead><tr><th>File</th><th>What it does (in simple words)</th></tr></thead><tbody>
 <tr><td><code>js/relay.js</code></td><td>The meeting places and the locked boxes: the list of relays (MQTT, Nostr, trackers), the rule for picking and switching places, locking and unlocking messages (AES-GCM), mixing in <b>your secret phrase</b> (PBKDF2 and HKDF), pairing codes, <b>changing the secret</b> and the phrase, and the Relays and Direct link settings.</td></tr>
 <tr><td><code>js/direct.js</code></td><td>Talking directly with WebRTC: making and answering the direct link, the QR codes for “Connect directly”, and reading QR codes with the camera.</td></tr>
+<tr><td><code>js/room.js</code>, <code>js/roomdemo.js</code>, <code>vendor/weave/</code></td><td>The room without a network: the TV's studio, joining by signed hellos or a guest's code, the camera reading the TV (SDT Visual) and chirps (SDT's modem), the room check, and handing phone steps to Muse Coach on Android. The room itself is Bobworks/Weave, copied in.</td></tr>
 <tr><td><code>js/link.js</code></td><td>The front desk: picks the best way to talk (direct, then relay, then Tailscale), “run … on my Mac” by voice, the Mac's side that answers phones, and the Connections screens.</td></tr>
 <tr><td><code>js/linktest.js</code></td><td>Test the connection: front-door type, every relay, the other app, and a plain-words result.</td></tr>
 <tr><td><code>js/app.js</code></td><td>The Settings page, including the Connections tab.</td></tr>
@@ -224,7 +240,7 @@ On the phone, Settings › Connections shows when the secret last changed.</div>
 <tr><td><code>docs/connections.html</code>, <code>docs/connection-tests.html</code></td><td>The grown-up versions: the full design and the test plan.</td></tr>
 </tbody></table></div>
 
-<h2 id="words">12. Word list</h2>
+<h2 id="words">13. Word list</h2>
 <div class="wrap"><table><tbody>
 <tr><td><b>Router</b></td><td>The box that connects a building to the internet: its front door.</td></tr>
 <tr><td><b>Relay</b></td><td>A public meeting place on the internet where apps leave messages for each other.</td></tr>

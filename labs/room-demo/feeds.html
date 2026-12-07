@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room demo feeds</title>
+<!-- The screens a room without a network watches (js/room.js, Room › watch a screen): a doorbell camera, an inbox and a
+     news feed, scripted for the two demos, made up here (no network, nothing real). Open one per spare device:
+       feeds.html?show=door|inbox|news&scenario=incident|warroom   (a video file can stand in for the doorbell: Pick a video)
+     The words are big and plain so a camera across a table reads them. -->
+<style>
+:root { --bg: #f4f2ec; --ink: #16171b; --soft: #5f5c55; --card: #fff; --acc: #c2410c; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font: 600 24px/1.35 system-ui, sans-serif; }
+header { display: flex; align-items: center; gap: 14px; padding: 14px 22px; background: #1c1e24; color: #fff; font-size: 22px; }
+header b { font-size: 26px; } header span { opacity: .7; font-weight: 500; } header .sp { flex: 1; }
+header select, header button, header input { font: 600 16px system-ui; padding: 6px 10px; border-radius: 8px; }
+main { padding: 18px 22px; }
+.row { background: var(--card); border-radius: 14px; padding: 14px 18px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.08); animation: in .6s ease; }
+.row .from { font-size: 20px; color: var(--soft); display: flex; justify-content: space-between; }
+.row .subj { font-size: 30px; font-weight: 750; margin: 2px 0; }
+.row .body { font-size: 22px; font-weight: 500; color: #33343a; }
+.row.new { border-left: 8px solid var(--acc); }
+@keyframes in { from { transform: translateY(-14px); opacity: 0; } }
+.news .row .subj { font-size: 32px; }
+.news .row .from { font-size: 18px; text-transform: uppercase; letter-spacing: .06em; }
+#door { display: block; width: 100%; height: calc(100vh - 62px); background: #000; } #door[hidden] { display: none; }
+video { display: none; width: 100%; height: calc(100vh - 62px); object-fit: contain; background: #000; }
+</style>
+</head>
+<body>
+<header><b id="title"></b><span id="sub"></span><span class="sp"></span>
+  <select id="show"><option value="door">Doorbell</option><option value="inbox">Inbox</option><option value="news">News</option></select>
+  <select id="scenario"><option value="incident">Incident desk</option><option value="warroom">Offline war room</option></select>
+  <label id="pickL" hidden><input type="file" id="pick" accept="video/*" hidden><button id="pickB">Pick a video</button></label>
+  <button id="again">Start again</button></header>
+<main id="main"></main>
+<canvas id="door" hidden></canvas><video id="vid" playsinline muted loop></video>
+<script>
+'use strict';
+const q = new URLSearchParams(location.search), show = q.get('show') || 'door', scenario = q.get('scenario') || 'incident';
+const $ = (s) => document.querySelector(s);
+$('#show').value = show; $('#scenario').value = scenario;
+const go = () => { location.search = `?show=${$('#show').value}&scenario=${$('#scenario').value}`; };
+$('#show').onchange = go; $('#scenario').onchange = go; $('#again').onclick = () => location.reload();
+const clock = (minsFromStart) => { const d = new Date(2026, 11, 7, 13, 50 + minsFromStart); return d.toTimeString().slice(0, 5); };
+
+/* What each scenario's inbox and news say, and when (seconds after opening). Made up. */
+const FEEDS = {
+  incident: {
+    inbox: [[2, 'Order updates', 'Your package arrives today', 'Order 402-118: delivered between 1 and 3 pm. No signature needed; it may be left at your door.'],
+      [16, 'Ravi (next door)', 'Home all afternoon', 'I am working from home until 6 pm. Ping me if you need anything collected.'],
+      [34, 'Building office', 'Lift maintenance tomorrow', 'The east lift is closed 9–11 am.']],
+    news: [[4, 'Local news', 'Porch thefts reported in Indiranagar this week', 'Police ask residents to collect deliveries quickly; three parcels taken from doorsteps since Monday.'],
+      [22, 'Weather', 'Heavy rain expected from 3 pm', 'Thunderstorms across the city this afternoon; up to 40 mm.'],
+      [40, 'Traffic', 'Slow traffic on 100 Feet Road', 'Expect delays near the metro works.']],
+  },
+  warroom: {
+    inbox: [[2, 'Supplier (Kaveri Parts)', 'Shipment of bearings delayed 4 days', 'Our truck is held at the port; new arrival date is 11 December.'],
+      [14, 'Key customer (Northwind)', 'Need the order by Friday or we cancel', 'Our line stops without the assemblies. Please confirm by tonight.'],
+      [30, 'Plant manager', 'Line 2 can run a Saturday shift', 'We have people for an extra shift if parts come in by Friday.']],
+    news: [[5, 'Business', 'Dock workers strike at Chennai port enters day 3', 'Containers waiting; talks resume tomorrow.'],
+      [20, 'Logistics', 'Air freight capacity available from Bengaluru', 'Two carriers offer next-day slots this week.'],
+      [36, 'Markets', 'Steel prices up 3%', 'Buyers expect further rises.']],
+  },
+};
+
+function list(kind) {
+  $('#main').className = kind;
+  $('#title').textContent = kind === 'inbox' ? 'Inbox' : 'News';
+  $('#sub').textContent = scenario === 'incident' ? 'Incident desk (practice)' : 'Offline war room (practice)';
+  const t0 = Date.now(), items = FEEDS[scenario][kind];
+  const tick = () => {
+    const s = (Date.now() - t0) / 1000, shown = items.filter((x) => x[0] <= s);
+    $('#main').innerHTML = shown.slice().reverse().map((x, i) => `<div class="row ${i === 0 ? 'new' : ''}"><div class="from"><span>${x[1]}</span><span>${clock(Math.round(x[0] / 6))}</span></div><div class="subj">${x[2]}</div><div class="body">${x[3]}</div></div>`).join('');
+  };
+  tick(); setInterval(tick, 1000);
+}
+
+/* The doorbell camera: a porch, the time, and at 8 s a courier who leaves a parcel and goes (a cartoon, made here). */
+function door() {
+  const cv = $('#door'); cv.hidden = false; $('#pickL').hidden = false;
+  $('#title').textContent = scenario === 'incident' ? 'Front door camera' : 'Loading bay camera';
+  $('#sub').textContent = 'live';
+  const ctx = cv.getContext('2d'), t0 = Date.now();
+  const draw = () => {
+    const W = cv.width = cv.clientWidth * devicePixelRatio, H = cv.height = cv.clientHeight * devicePixelRatio, s = (Date.now() - t0) / 1000, k = H / 600;
+    ctx.fillStyle = '#6b7a83'; ctx.fillRect(0, 0, W, H);                         // wall
+    ctx.fillStyle = '#4a3b2f'; ctx.fillRect(W * 0.38, H * 0.12, W * 0.24, H * 0.7); // door
+    ctx.fillStyle = '#c9b48a'; ctx.beginPath(); ctx.arc(W * 0.59, H * 0.47, 8 * k, 0, 7); ctx.fill();
+    ctx.fillStyle = '#9aa2a6'; ctx.fillRect(0, H * 0.82, W, H * 0.18);            // floor
+    ctx.fillStyle = '#d8d2c0'; ctx.fillRect(W * 0.3, H * 0.8, W * 0.4, H * 0.05);  // mat
+    const box = (x) => { ctx.fillStyle = '#b8864b'; ctx.fillRect(x, H * 0.66, W * 0.14, H * 0.16); ctx.fillStyle = '#2a2a2a'; ctx.font = `700 ${22 * k}px system-ui`;
+      ctx.fillText(scenario === 'incident' ? 'SHOPKART' : 'PARTS', x + W * 0.015, H * 0.75); ctx.font = `600 ${14 * k}px system-ui`; ctx.fillText(scenario === 'incident' ? '402-118' : 'KAVERI', x + W * 0.015, H * 0.79); };
+    const person = (x) => { ctx.fillStyle = '#1f4e8c'; ctx.fillRect(x, H * 0.4, W * 0.09, H * 0.42); ctx.fillStyle = '#e0b48a'; ctx.beginPath(); ctx.arc(x + W * 0.045, H * 0.33, 34 * k, 0, 7); ctx.fill();
+      ctx.fillStyle = '#ffd400'; ctx.fillRect(x, H * 0.46, W * 0.09, H * 0.05); };
+    const cycle = s % 40;                                                         // (again every 40 s)
+    if (cycle > 8 && cycle < 14) { const x = W * (-0.1 + (cycle - 8) * 0.08); person(x); box(x + W * 0.06); }       // walks in with it
+    else if (cycle >= 14 && cycle < 17) { person(W * 0.38); box(W * 0.43); }                                          // puts it down
+    else if (cycle >= 17 && cycle < 22) { person(W * (0.38 + (cycle - 17) * 0.13)); box(W * 0.43); }                  // goes
+    else if (cycle >= 22) box(W * 0.43);                                                                               // left at the door
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(0, 0, W, 54 * k); ctx.fillStyle = '#fff'; ctx.font = `700 ${30 * k}px ui-monospace, Menlo, monospace`;
+    ctx.fillText(`${scenario === 'incident' ? 'FRONT DOOR' : 'LOADING BAY'}  ${clock(Math.round(s / 6))}  ${cycle >= 22 ? 'PARCEL AT DOOR' : cycle > 8 && cycle < 22 ? 'PERSON' : ''}`, 18 * k, 38 * k);
+    requestAnimationFrame(draw);
+  };
+  draw();
+  $('#pickB').onclick = () => $('#pick').click();
+  $('#pick').onchange = () => { const f = $('#pick').files[0]; if (!f) return; cv.hidden = true; const v = $('#vid'); v.src = URL.createObjectURL(f); v.style.display = 'block'; v.play(); };
+}
+if (show === 'door') door(); else list(show);
+</script>
+</body>
+</html>

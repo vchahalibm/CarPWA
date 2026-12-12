@@ -1,0 +1,188 @@
+{
+ "about": "Names people use for things, in voice commands: screens, apps, modes, kinds of place, dashboard styles, widgets; and the phone apps a command can open ({q}: the words, {tel}: a phone number, {smsSep}: ? or & by phone). Yours are added to these.",
+ "screens": {
+  "maps": "maps",
+  "map": "maps",
+  "navigation": "maps",
+  "music": "music",
+  "music player": "music",
+  "songs": "music",
+  "phone": "phone",
+  "dialer": "phone",
+  "calls": "phone",
+  "messages": "messages",
+  "texts": "messages",
+  "sms": "messages",
+  "inbox": "messages",
+  "weather": "weather",
+  "drive": "drive",
+  "trip computer": "drive",
+  "trip": "drive",
+  "calendar": "calendar",
+  "agenda": "calendar",
+  "schedule": "calendar",
+  "settings": "settings",
+  "preferences": "settings",
+  "podcasts": "podcasts",
+  "radio": "radio",
+  "parking": "parking",
+  "charging": "charging",
+  "ev charging": "charging",
+  "chargers": "charging",
+  "dashboard": "dashboard",
+  "home screen": "dashboard",
+  "apps": "home",
+  "all apps": "home",
+  "voice commands": "commands",
+  "commands": "commands"
+ },
+ "apps": {
+  "spotify": "spotify",
+  "youtube music": "ytmusic",
+  "youtube": "youtube",
+  "google maps": "gmaps",
+  "waze": "waze",
+  "whatsapp": "whatsapp",
+  "email": "email",
+  "mail": "email",
+  "gmail": "email",
+  "dialer": "dialer",
+  "my music app": "phoneMusic",
+  "music app": "phoneMusic",
+  "the music app": "phoneMusic"
+ },
+ "modes": {
+  "ar": "ar",
+  "a r": "ar",
+  "camera": "ar",
+  "augmented reality": "ar",
+  "hud": "hud",
+  "h u d": "hud",
+  "heads up": "hud",
+  "heads-up": "hud",
+  "3d": "3d",
+  "3 d": "3d",
+  "three d": "3d",
+  "three-d": "3d",
+  "map": "map",
+  "2d": "map",
+  "flat": "map",
+  "normal": "map"
+ },
+ "places": [
+  [
+   "gas|fuel|petrol|diesel|pump|bunk",
+   "Gas"
+  ],
+  [
+   "park",
+   "Parking"
+  ],
+  [
+   "charg|\\bev\\b",
+   "EV Chargers"
+  ],
+  [
+   "coffee|caf[eé]|tea",
+   "Coffee"
+  ],
+  [
+   "food|restaurant|eat|lunch|dinner|breakfast|meal",
+   "Food"
+  ]
+ ],
+ "styles": {
+  "twin": "twin",
+  "twin dials": "twin",
+  "arc": "arc",
+  "analog": "analog",
+  "analogue": "analog",
+  "bars": "bars",
+  "bar": "bars",
+  "band": "band",
+  "telltale": "telltale",
+  "chrono": "chrono",
+  "chronograph": "chrono",
+  "map first": "mapfirst",
+  "mapfirst": "mapfirst"
+ },
+ "widgets": {
+  "assistant": "chat",
+  "chat": "chat",
+  "conversation": "chat",
+  "music": "nowPlaying",
+  "now playing": "nowPlaying",
+  "song": "nowPlaying",
+  "trip": "trip",
+  "turn": "turn",
+  "next turn": "turn",
+  "g force": "gforce",
+  "g-force": "gforce",
+  "altitude": "elevation"
+ },
+ "links": {
+  "spotify": {
+   "name": "Spotify",
+   "app": "spotify:search:{q}",
+   "appNoQ": "spotify:",
+   "web": "https://open.spotify.com/search/{q}"
+  },
+  "ytmusic": {
+   "name": "YouTube Music",
+   "web": "https://music.youtube.com/search?q={q}",
+   "webNoQ": "https://music.youtube.com/"
+  },
+  "youtube": {
+   "name": "YouTube",
+   "app": "youtube://results?search_query={q}",
+   "appNoQ": "youtube://",
+   "web": "https://www.youtube.com/results?search_query={q}"
+  },
+  "gmaps": {
+   "name": "Google Maps (search)",
+   "app": "comgooglemaps://?q={q}",
+   "web": "https://www.google.com/maps/search/?api=1&query={q}"
+  },
+  "gmapsNav": {
+   "name": "Google Maps (directions)",
+   "app": "comgooglemaps://?daddr={q}&directionsmode=driving",
+   "web": "https://www.google.com/maps/dir/?api=1&destination={q}&travelmode=driving"
+  },
+  "waze": {
+   "name": "Waze",
+   "app": "waze://?q={q}&navigate=yes",
+   "appNoQ": "waze://",
+   "web": "https://waze.com/ul?q={q}&navigate=yes"
+  },
+  "whatsapp": {
+   "name": "WhatsApp",
+   "app": "whatsapp://send?text={q}",
+   "web": "https://wa.me/?text={q}"
+  },
+  "dialer": {
+   "name": "Phone dialer",
+   "app": "tel:{tel}"
+  },
+  "sms": {
+   "name": "Text message",
+   "app": "sms:{smsSep}body={q}"
+  },
+  "email": {
+   "name": "Email",
+   "app": "mailto:?subject={q}"
+  },
+  "google": {
+   "name": "Google search",
+   "web": "https://www.google.com/search?q={q}"
+  },
+  "phoneMusic": {
+   "name": "Phone’s music app",
+   "app": "music://",
+   "iosOnly": true,
+   "web": "https://music.youtube.com/search?q={q}"
+  },
+  "custom": {
+   "name": "Another app (your link)"
+  }
+ }
+}

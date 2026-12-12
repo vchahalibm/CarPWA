@@ -1,0 +1,1372 @@
+{
+ "about": "The voice commands NaoMuse comes with. Phrases: {name} captures words, [word] is optional, (a|b) means either. do.fn names an action built into the app. Your edits and your own commands are kept apart.",
+ "commands": [
+  {
+   "id": "nav.home",
+   "name": "Take me home",
+   "say": [
+    "(take me|go|drive|head|get me|navigate) home",
+    "(directions|route|navigate|drive|go) to home",
+    "(take me|go|get me) back home"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "navigate",
+    "input": "home"
+   }
+  },
+  {
+   "id": "nav.work",
+   "name": "Take me to work",
+   "say": [
+    "(take me|go|drive|head|get me|navigate) to (work|the office|office)",
+    "(directions|route) to (work|the office|office)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "navigate",
+    "input": "work"
+   }
+  },
+  {
+   "id": "nav.to",
+   "name": "Navigate to a place",
+   "say": [
+    "(navigate|directions|drive|go|head|route) to {place}",
+    "(take|get) me to {place}",
+    "(find|show) [me] [the] (route|way|directions) to {place}",
+    "how do i get to {place}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "navigate"
+   }
+  },
+  {
+   "id": "nav.nearby",
+   "name": "Find something nearby",
+   "say": [
+    "{what} (near me|nearby|around here|close by)",
+    "(find|show|search for) [me] [the|a] (nearest|closest|nearby) {what}",
+    "(find|show) [me] {what} (near me|nearby|around here)",
+    "where can i (get|find|buy) {what}",
+    "i need (gas|fuel|petrol|parking|a charger|to charge|coffee|food)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "nearby"
+   }
+  },
+  {
+   "id": "nav.fuel",
+   "name": "Gas, parking, chargers, coffee, food",
+   "match": "keywords",
+   "say": [
+    "gas station|petrol pump|petrol bunk|fuel station",
+    "ev charger|charging station|charge the car",
+    "find parking|parking spot|where to park"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "nearby",
+    "input": "{text}"
+   }
+  },
+  {
+   "id": "nav.end",
+   "name": "End the route",
+   "say": [
+    "(end|stop|cancel|exit|quit|close) [the] (route|navigation|directions|trip|guidance)",
+    "stop navigating",
+    "cancel [the] trip"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "endRoute"
+   }
+  },
+  {
+   "id": "nav.eta",
+   "name": "What’s my ETA?",
+   "match": "keywords",
+   "say": [
+    "eta",
+    "arrive|arrival|arriving|reach there|get there",
+    "how long, left|more|remaining|take|to go",
+    "time left|time remaining"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "eta"
+   }
+  },
+  {
+   "id": "nav.distance",
+   "name": "How far is it?",
+   "match": "keywords",
+   "say": [
+    "how far",
+    "distance, left|remaining|to go",
+    "how much (further|farther)|how many (km|kilometers|miles)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "distance"
+   }
+  },
+  {
+   "id": "nav.next",
+   "name": "What’s the next turn?",
+   "match": "keywords",
+   "say": [
+    "next, turn|direction|step|instruction|exit",
+    "what’s next|whats next|where do i turn|which way"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "nextTurn"
+   }
+  },
+  {
+   "id": "nav.share",
+   "name": "Send my ETA to someone",
+   "say": [
+    "(send|share|text) [my] (eta|arrival time|arrival) to {who}",
+    "(tell|let) {who} (when|what time) (i’ll|i will|we’ll|we will) (arrive|get there|be there)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "shareEta"
+   }
+  },
+  {
+   "id": "nav.speed",
+   "name": "How fast am I going?",
+   "match": "keywords",
+   "say": [
+    "my speed|how fast|what speed|current speed",
+    "speed limit"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "speed"
+   }
+  },
+  {
+   "id": "nav.where",
+   "name": "Where am I?",
+   "match": "keywords",
+   "say": [
+    "where am i",
+    "what street|which street|what road|which road",
+    "my location|current location"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "whereAmI"
+   }
+  },
+  {
+   "id": "nav.recenter",
+   "name": "Recenter the map",
+   "say": [
+    "(recenter|re-center|re center|center|centre|recentre) [the] [map|me|on me]",
+    "(show|follow) me on the map"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "recenter"
+   }
+  },
+  {
+   "id": "nav.zoomin",
+   "name": "Zoom in",
+   "say": [
+    "zoom in [more|closer]",
+    "closer"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "zoomIn"
+   }
+  },
+  {
+   "id": "nav.zoomout",
+   "name": "Zoom out",
+   "say": [
+    "zoom out [more]",
+    "show more [of the] [map]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "zoomOut"
+   }
+  },
+  {
+   "id": "nav.mode",
+   "name": "Map, 3D, AR or HUD mode",
+   "say": [
+    "[switch to|change to|go to|show|open|turn on|use] [the] {mode} (mode|view)",
+    "(switch|change) to {mode}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "mode"
+   }
+  },
+  {
+   "id": "nav.handoff",
+   "name": "Navigate with Google Maps or Waze",
+   "say": [
+    "(navigate|directions|drive|go|take me|route) to {place} (with|on|in|using|via) {app}",
+    "(open|send|show) [the] (route|directions|navigation) (in|on|to) {app}",
+    "(navigate|directions) (with|in|on|using) {app}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "mapsApp"
+   }
+  },
+  {
+   "id": "nav.demo",
+   "name": "Start the demo drive",
+   "say": [
+    "(start|begin|run) [a|the] demo [drive|mode]",
+    "demo drive"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "demoStart"
+   }
+  },
+  {
+   "id": "nav.demostop",
+   "name": "Stop the demo drive",
+   "say": [
+    "(stop|end|exit) [the] demo [drive|mode]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "demoStop"
+   }
+  },
+  {
+   "id": "nav.gps",
+   "name": "Use my GPS",
+   "say": [
+    "use [my] (gps|location|real location)",
+    "(turn on|enable) [the] (gps|location)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "gps"
+   }
+  },
+  {
+   "id": "music.resume",
+   "name": "Resume music",
+   "say": [
+    "(play|resume|continue|unpause|start) [the] [music|song|playback|audio|something]",
+    "play [some] (music|songs|something)",
+    "turn [the] music (on|back on)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "resume"
+   }
+  },
+  {
+   "id": "music.on",
+   "name": "Play on Spotify / YouTube Music",
+   "say": [
+    "(play|listen to|put on) {q} (on|in|using|with|through) (spotify|youtube music|my music app|the music app|my shortcut)",
+    "(play|listen to|put on) {q} (on|in|using|with) {app}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "playOn"
+   }
+  },
+  {
+   "id": "music.play",
+   "name": "Play an artist, song or album",
+   "say": [
+    "play [some] (music|songs|tracks|hits|album|albums) (from|by|of) {q}",
+    "play [the] (album|song|track|artist|playlist) {q}",
+    "play [some] {q} (music|songs)",
+    "play {q}",
+    "(listen to|put on) {q}",
+    "i want to (hear|listen to) {q}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "play"
+   }
+  },
+  {
+   "id": "music.pause",
+   "name": "Pause",
+   "say": [
+    "(pause|stop) [the] [music|song|playback|audio|podcast]",
+    "(mute|silence) [the] (music|audio)",
+    "turn [the] music off"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "pause"
+   }
+  },
+  {
+   "id": "music.next",
+   "name": "Next track",
+   "say": [
+    "(next|skip) [this] [song|track|one|episode]",
+    "play [the] next [song|track|one]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "next"
+   }
+  },
+  {
+   "id": "music.prev",
+   "name": "Previous track",
+   "say": [
+    "(previous|last|go back) [song|track|one]",
+    "play [the] (previous|last) [song|track|one] [again]",
+    "(back|replay) [that|this|the] (song|track)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "prev"
+   }
+  },
+  {
+   "id": "music.podcasts",
+   "name": "Podcasts",
+   "say": [
+    "(play|open|listen to|put on) [a|some|my] (podcast|podcasts)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "podcasts"
+   }
+  },
+  {
+   "id": "music.radio",
+   "name": "Radio",
+   "say": [
+    "(play|open|listen to|put on|turn on) [the] radio"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "radio"
+   }
+  },
+  {
+   "id": "radio.station",
+   "name": "Play a radio station",
+   "say": [
+    "play {station} (radio|fm|radio station|station)",
+    "(play|tune to|tune in to|switch to|put on|listen to) [the] (radio|station|radio station) {station}",
+    "tune [in] to {station}",
+    "play {station} on [the] radio"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "radioStation"
+   }
+  },
+  {
+   "id": "radio.next",
+   "name": "Next radio station",
+   "say": [
+    "(next|another|different) (station|channel|radio station)",
+    "change [the] (station|channel|radio station|radio)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "radioNext"
+   }
+  },
+  {
+   "id": "radio.stop",
+   "name": "Stop the radio",
+   "say": [
+    "(pause|stop|turn off|switch off|mute) [the] radio",
+    "radio off"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "radioStop"
+   }
+  },
+  {
+   "id": "radio.list",
+   "name": "Show the radio stations",
+   "say": [
+    "(show|open|list) [the|my] [radio] stations",
+    "which stations"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "radioStations"
+   }
+  },
+  {
+   "id": "vision.what",
+   "name": "What do you see?",
+   "say": [
+    "what (do|can) you see",
+    "(what’s|what is) (around|ahead|in front of) [me|us]",
+    "describe [the] (road|scene|view|surroundings)",
+    "(what’s|what is) on [the] camera",
+    "what (is|are) in front of [me|us]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "whatSee"
+   }
+  },
+  {
+   "id": "memory.remember",
+   "name": "Remember something",
+   "say": [
+    "remember that {fact}",
+    "please remember that {fact}",
+    "keep in mind that {fact}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "memRemember"
+   }
+  },
+  {
+   "id": "memory.forget",
+   "name": "Forget something",
+   "say": [
+    "forget that",
+    "forget what i (just|) said",
+    "(forget|delete) (what you know|everything you know) about {who}",
+    "forget about {who}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "memForget"
+   }
+  },
+  {
+   "id": "journal.pause",
+   "name": "Pause the journal",
+   "say": [
+    "pause the journal",
+    "stop the journal",
+    "stop watching my screen",
+    "stop looking at my screen"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "journalPause"
+   }
+  },
+  {
+   "id": "journal.resume",
+   "name": "Resume the journal",
+   "say": [
+    "resume the journal",
+    "start the journal again",
+    "carry on with the journal"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "journalResume"
+   }
+  },
+  {
+   "id": "journal.open",
+   "name": "Open the journal",
+   "say": [
+    "open (the|my) journal",
+    "show (me |)(the|my) journal"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "journalOpen"
+   }
+  },
+  {
+   "id": "memory.recall",
+   "name": "What do you remember?",
+   "say": [
+    "what do you (remember|know) about {who}",
+    "what do you remember",
+    "what do you know about me"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "memRecall"
+   }
+  },
+  {
+   "id": "watch.make",
+   "name": "Watch something for me",
+   "say": [
+    "watch {what} for me",
+    "keep an eye on {what}",
+    "tell me when {what}",
+    "let me know when {what}",
+    "notify me when {what}",
+    "alert me when {what}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "watchMake"
+   }
+  },
+  {
+   "id": "watch.list",
+   "name": "My watchers",
+   "say": [
+    "what are my watchers",
+    "what am I watching",
+    "show my watchers",
+    "list my watchers",
+    "my watchers"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "watchList"
+   }
+  },
+  {
+   "id": "watch.pause",
+   "name": "Pause a watcher",
+   "say": [
+    "pause the {name} watcher",
+    "stop watching {name}",
+    "pause watching {name}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "watchPause"
+   }
+  },
+  {
+   "id": "watch.resume",
+   "name": "Resume a watcher",
+   "say": [
+    "resume the {name} watcher",
+    "start watching {name} again",
+    "resume watching {name}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "watchResume"
+   }
+  },
+  {
+   "id": "watch.today",
+   "name": "What my watchers saw",
+   "say": [
+    "what did my watchers see today",
+    "what did my watchers find",
+    "any news from my watchers",
+    "what have my watchers seen"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "watchToday"
+   }
+  },
+  {
+   "id": "camera.off",
+   "name": "Turn the camera off",
+   "say": [
+    "(turn|switch) [the] camera off",
+    "(turn|switch) off [the] camera",
+    "camera off",
+    "stop the camera"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "cameraOff"
+   }
+  },
+  {
+   "id": "camera.on",
+   "name": "Turn the camera on",
+   "say": [
+    "(turn|switch) [the] camera on",
+    "(turn|switch) on [the] camera",
+    "camera on",
+    "start the camera"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "cameraOn"
+   }
+  },
+  {
+   "id": "vision.alertsOn",
+   "name": "Turn object alerts on",
+   "say": [
+    "(turn on|enable|start) [the] (object|camera) (alerts|warnings)",
+    "(warn|alert) me about (objects|people|pedestrians)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "alertsOn"
+   }
+  },
+  {
+   "id": "vision.alertsOff",
+   "name": "Turn object alerts off",
+   "say": [
+    "(turn off|disable|stop) [the] (object|camera) (alerts|warnings)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "alertsOff"
+   }
+  },
+  {
+   "id": "media.next",
+   "name": "Next page or slide",
+   "say": [
+    "next (slide|page)",
+    "(go|move|turn) [to] [the] next (slide|page)",
+    "turn [the] page"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "docNext"
+   }
+  },
+  {
+   "id": "media.prev",
+   "name": "Previous page or slide",
+   "say": [
+    "(previous|last) (slide|page)",
+    "(go|move) back [a|one] (slide|page)",
+    "(go|move) [to] [the] previous (slide|page)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "docPrev"
+   }
+  },
+  {
+   "id": "media.page",
+   "name": "Go to a page or slide",
+   "say": [
+    "(go to|show|open|jump to) (slide|page) [number] {n}",
+    "(slide|page) [number] {n}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "docPage"
+   }
+  },
+  {
+   "id": "media.play",
+   "name": "Play the video",
+   "say": [
+    "(play|resume|start|continue) [the] (video|youtube video|clip)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "videoPlay"
+   }
+  },
+  {
+   "id": "media.pause",
+   "name": "Pause the video",
+   "say": [
+    "(pause|stop) [the] (video|youtube video|clip)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "videoPause"
+   }
+  },
+  {
+   "id": "music.app",
+   "name": "Open my music app",
+   "say": [
+    "open [my|the] music app"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "musicApp"
+   }
+  },
+  {
+   "id": "phone.call",
+   "name": "Call someone",
+   "say": [
+    "(call|dial|ring|phone) {who}",
+    "(make|place) a call to {who}",
+    "give {who} a (call|ring)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "call"
+   }
+  },
+  {
+   "id": "phone.text",
+   "name": "Text someone",
+   "say": [
+    "(text|message|sms) {who} (saying|that says|that|say|to say) {msg}",
+    "send [a] (text|message|sms) to {who} (saying|that says|that|say) {msg}",
+    "tell {who} that {msg}",
+    "(text|message|sms) {who}",
+    "send [a] (text|message|sms) to {who}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "text"
+   }
+  },
+  {
+   "id": "phone.whatsapp",
+   "name": "WhatsApp someone",
+   "say": [
+    "whatsapp {who} (saying|that says|that|say|to say) {msg}",
+    "send [a] whatsapp [message] to {who} (saying|that says|that|say) {msg}",
+    "whatsapp {who}",
+    "send [a] whatsapp [message] to {who}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "whatsapp"
+   }
+  },
+  {
+   "id": "phone.read",
+   "name": "Read my messages",
+   "match": "keywords",
+   "say": [
+    "read, message|messages|texts|text",
+    "new messages|any messages|unread",
+    "check, messages|texts"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "readMessages"
+   }
+  },
+  {
+   "id": "info.weather",
+   "name": "Weather",
+   "match": "keywords",
+   "say": [
+    "weather",
+    "temperature",
+    "rain|raining|umbrella",
+    "forecast",
+    "how hot|how cold"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "weather"
+   }
+  },
+  {
+   "id": "agent.build",
+   "name": "Build a task with me",
+   "say": [
+    "help me build a task",
+    "build a [new] task",
+    "make a new task [with me]",
+    "create a [new] task",
+    "lets build a task"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "buildTask"
+   }
+  },
+  {
+   "id": "screen.closecard",
+   "name": "Close the card",
+   "say": [
+    "close [the] card",
+    "hide [the] card",
+    "close that card",
+    "dismiss [the] card"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "closeCard"
+   }
+  },
+  {
+   "id": "info.time",
+   "name": "What time is it?",
+   "match": "keywords",
+   "say": [
+    "time is it",
+    "what’s the time|whats the time|what is the time|current time|the time now|tell me the time"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "time"
+   }
+  },
+  {
+   "id": "info.date",
+   "name": "What’s the date?",
+   "match": "keywords",
+   "say": [
+    "what’s the date|whats the date|what is the date|the date today|today’s date|todays date|what date",
+    "what day is|which day is"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "date"
+   }
+  },
+  {
+   "id": "info.help",
+   "name": "What can I say?",
+   "say": [
+    "what can (i|you) (say|do|ask)",
+    "what all can (i|you) (say|do|ask)",
+    "help [me]",
+    "[show] [the] [voice] commands",
+    "what are [the|my] commands"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "help"
+   }
+  },
+  {
+   "id": "dash.layout",
+   "name": "Cluster, map or widget layout",
+   "say": [
+    "[show|open|switch to|go to] [the] {layout} (layout|dashboard|screen|page)",
+    "show [me] [the] {layout}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "layout"
+   }
+  },
+  {
+   "id": "dash.style",
+   "name": "Change the cluster style",
+   "say": [
+    "[switch to|use|show] [the] {style} (style|cluster|dials|gauges)",
+    "(change|switch|next) [the] (cluster|dials|gauges|cluster style|style)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "style"
+   }
+  },
+  {
+   "id": "dash.widget",
+   "name": "Show a widget",
+   "say": [
+    "(show|open|add|go to) [me] [the|my] {widget} widget"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "showWidget"
+   }
+  },
+  {
+   "id": "dash.dockhide",
+   "name": "Hide the dock",
+   "say": [
+    "hide [the] (dock|sidebar|side bar)",
+    "[go|enter|turn on] full screen",
+    "fullscreen"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "dockHide"
+   }
+  },
+  {
+   "id": "dash.dockshow",
+   "name": "Show the dock",
+   "say": [
+    "show [the] (dock|sidebar|side bar)",
+    "(exit|leave|turn off) full screen"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "dockShow"
+   }
+  },
+  {
+   "id": "mac.run",
+   "name": "Run something on my Mac",
+   "say": [
+    "[please] run [the] {q} on my (mac|computer|laptop|naomuse|studiogen)",
+    "ask my (mac|computer|laptop) [to] {q}",
+    "tell my (mac|computer|laptop) [to] {q}",
+    "on my (mac|computer|laptop) {q}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "macRun"
+   }
+  },
+  {
+   "id": "mesh.who",
+   "name": "Who’s around",
+   "say": [
+    "(who’s|whos|who is) (around|online|connected|in the mesh)",
+    "(show|open) [me] the mesh",
+    "mesh status"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshWho"
+   }
+  },
+  {
+   "id": "mesh.create",
+   "name": "Create a mesh",
+   "say": [
+    "(create|make|start) a [new] mesh (called|named) {name}",
+    "(create|make|start) a [new] mesh"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshCreate"
+   }
+  },
+  {
+   "id": "mesh.invite",
+   "name": "Invite to the mesh",
+   "say": [
+    "invite [a|the] [device|mac|phone|someone] to the mesh",
+    "(make|create) [a|an] mesh invite"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshInvite"
+   }
+  },
+  {
+   "id": "mesh.join",
+   "name": "Join a mesh",
+   "say": [
+    "join [the|a] mesh",
+    "join [the|a] mesh with an invite"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshJoin"
+   }
+  },
+  {
+   "id": "mesh.leave",
+   "name": "Leave the mesh",
+   "say": [
+    "leave the mesh"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshLeave"
+   }
+  },
+  {
+   "id": "mesh.remove",
+   "name": "Remove from the mesh",
+   "say": [
+    "remove {who} from the mesh",
+    "kick {who} out of the mesh"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshRemove"
+   }
+  },
+  {
+   "id": "mesh.allow",
+   "name": "Let a device run scripts",
+   "say": [
+    "(allow|let) {who} [to] run scripts"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshAllow"
+   }
+  },
+  {
+   "id": "mesh.deny",
+   "name": "Stop a device running scripts",
+   "say": [
+    "(block|stop) {who} from running scripts",
+    "(don’t|dont|do not) let {who} run scripts"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshDeny"
+   }
+  },
+  {
+   "id": "mesh.run",
+   "name": "Run on a device in the mesh",
+   "say": [
+    "run [the] {q} on [the] {device}",
+    "ask [the] {device} to run [the] {q}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshRun"
+   }
+  },
+  {
+   "id": "mesh.fetch",
+   "name": "Get something from the mesh",
+   "say": [
+    "(get|fetch|download) [the] {q} from [the] {device}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshFetch"
+   }
+  },
+  {
+   "id": "mesh.share",
+   "name": "Share with the mesh",
+   "say": [
+    "share [the] {q} with the mesh",
+    "make [the] {q} (public|shared)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshShare"
+   }
+  },
+  {
+   "id": "mesh.private",
+   "name": "Make something private",
+   "say": [
+    "make [the] {q} private",
+    "(unshare|stop sharing) [the] {q}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshPrivate"
+   }
+  },
+  {
+   "id": "mesh.shared",
+   "name": "What’s shared",
+   "say": [
+    "(what’s|whats|what is) shared [in the mesh]",
+    "(show|open) [the] shared (things|items|artifacts)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshShared"
+   }
+  },
+  {
+   "id": "mesh.relays",
+   "name": "Share the relay list with the mesh",
+   "say": [
+    "share [the|my] relay list with the mesh",
+    "send [the|my] relay list to the mesh"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshRelays"
+   }
+  },
+  {
+   "id": "mesh.export",
+   "name": "Export the mesh history",
+   "say": [
+    "(export|download) [the] mesh history [as csv]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshExport"
+   }
+  },
+  {
+   "id": "mesh.show",
+   "name": "Start a show on all screens",
+   "say": [
+    "(start|play|run) [the] {q} on (all|every) [the] screens",
+    "(start|play) [the] {q} (show|presentation) everywhere",
+    "(start|play) [the] {q} show"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshShow"
+   }
+  },
+  {
+   "id": "mesh.tandem",
+   "name": "Start a show in tandem",
+   "say": [
+    "(start|play|run) [the] {q} in tandem [on all screens]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshTandem"
+   }
+  },
+  {
+   "id": "mesh.next",
+   "name": "Next step on every screen",
+   "say": [
+    "next (slide|step|page) (everywhere|on all screens|on every screen)",
+    "(next|advance) [the] show",
+    "show next",
+    "everyone next"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshNext"
+   }
+  },
+  {
+   "id": "mesh.back",
+   "name": "Back a step on every screen",
+   "say": [
+    "(previous|last) (slide|step|page) (everywhere|on all screens|on every screen)",
+    "[go] back [a step] in the show",
+    "show back"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshBack"
+   }
+  },
+  {
+   "id": "mesh.cue",
+   "name": "Send the cue",
+   "say": [
+    "cue [the] (screens|show|others|next part)",
+    "send [a|the] cue"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshCue"
+   }
+  },
+  {
+   "id": "mesh.stop",
+   "name": "Stop the show",
+   "say": [
+    "(stop|end) the show [everywhere]",
+    "stop [the] show on (all|every) screens"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "meshStop"
+   }
+  },
+  {
+   "id": "link.pair",
+   "name": "Pair a phone with the Mac",
+   "say": [
+    "pair [a|my|the|this] (phone|iphone|ipad|device)",
+    "pair with my (mac|computer|naomuse|studiogen)",
+    "pair [this phone] with [the|my] mac"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "linkPair"
+   }
+  },
+  {
+   "id": "link.test",
+   "name": "Test the connection",
+   "say": [
+    "test the connection",
+    "(run|do) [a] connection test",
+    "check the connection"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "linkTest"
+   }
+  },
+  {
+   "id": "link.directoff",
+   "name": "Direct link off",
+   "say": [
+    "turn off [the] direct link",
+    "direct link off",
+    "(don’t|dont|do not) use [the] direct link"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "linkDirectOff"
+   }
+  },
+  {
+   "id": "link.directon",
+   "name": "Direct link on",
+   "say": [
+    "turn on [the] direct link",
+    "direct link on",
+    "use [the] direct link"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "linkDirectOn"
+   }
+  },
+  {
+   "id": "link.rekey",
+   "name": "Change the secret",
+   "say": [
+    "change the secret for {who}",
+    "change [all] [the] secrets",
+    "change the secret",
+    "new secret [key]"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "linkRekey"
+   }
+  },
+  {
+   "id": "dash.stage",
+   "name": "Stage mode (presenting)",
+   "say": [
+    "[switch to|use|turn on|go to|enter|start] [the] (stage|presentation|presenter|presenting) mode",
+    "start presenting"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "appMode"
+   }
+  },
+  {
+   "id": "dash.drive",
+   "name": "Drive mode",
+   "say": [
+    "[switch to|use|turn on|go to|enter|back to] [the] (drive|driving|car) mode",
+    "stop presenting"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "appMode"
+   }
+  },
+  {
+   "id": "dash.theme",
+   "name": "Dark or light theme",
+   "say": [
+    "[switch to|use|turn on|go] [the] {theme} (mode|theme)",
+    "make it {theme}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "theme"
+   }
+  },
+  {
+   "id": "dash.home",
+   "name": "Back to the dashboard",
+   "say": [
+    "[go] [back] to [the] (dashboard|home screen)",
+    "(show|open) [the] dashboard",
+    "dashboard"
+   ],
+   "do": {
+    "type": "screen",
+    "screen": "dashboard"
+   }
+  },
+  {
+   "id": "dash.open",
+   "name": "Open a screen or app",
+   "say": [
+    "(open|launch|start|show|go to|switch to) [the|my] {screen}"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "open"
+   }
+  },
+  {
+   "id": "va.cancel",
+   "name": "Never mind",
+   "say": [
+    "(never mind|nevermind|cancel|forget it|stop listening|nothing|that’s all|thats all|no thanks|go away)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "cancel"
+   }
+  },
+  {
+   "id": "va.clear",
+   "name": "Clear the conversation",
+   "say": [
+    "clear [the|my] (chat|conversation|history|assistant)"
+   ],
+   "do": {
+    "type": "builtin",
+    "fn": "clearChat"
+   }
+  },
+  {
+   "id": "app.youtube",
+   "name": "Search YouTube",
+   "say": [
+    "(search|look up|find) {q} on youtube",
+    "(search|look up) youtube for {q}",
+    "play {q} on youtube",
+    "youtube {q}"
+   ],
+   "do": {
+    "type": "app",
+    "app": "youtube"
+   }
+  },
+  {
+   "id": "app.gmaps",
+   "name": "Search Google Maps",
+   "say": [
+    "(search|find|show|look up) {q} on google maps",
+    "(search|look up) google maps for {q}"
+   ],
+   "do": {
+    "type": "app",
+    "app": "gmaps"
+   }
+  },
+  {
+   "id": "app.google",
+   "name": "Search the web",
+   "say": [
+    "(google|search the web for|search google for|search online for) {q}",
+    "look up {q} [online]"
+   ],
+   "do": {
+    "type": "app",
+    "app": "google"
+   }
+  },
+  {
+   "id": "app.shortcut",
+   "name": "Run a phone shortcut",
+   "say": [
+    "run [the|my] shortcut {name} with {input}",
+    "run [the|my] shortcut {name}",
+    "run [my] {name} shortcut"
+   ],
+   "do": {
+    "type": "shortcut",
+    "shortcut": "{name}",
+    "input": "{input}"
+   }
+  }
+ ]
+}

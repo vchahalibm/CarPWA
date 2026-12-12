@@ -64,6 +64,7 @@
   <li><a href="#all">9. Every key and secret, in one table</a></li>
   <li><a href="#lost">10. If one leaks, or is lost</a></li>
   <li><a href="#camgen">11. CamGen and the relay</a></li>
+  <li><a href="#contentkeys">12. Content keys: unlocking your apps' content</a></li>
 </ul>
 
 <h2 id="kinds">1. Three kinds of thing</h2>
@@ -248,6 +249,17 @@
   <li><span class="who w-gate">CamGen</span>: Sites › Join a relay, with the address and join key camgen-install printed. Viewers get CamGen's invite codes; their TURN logins come from CamGen's relay, for NaoMuse's TURN.</li>
 </ol>
 <p>Either side can change its own TURN secret alone (<code>--rotate camgen</code> on NaoMuse's side, then the new code to camgen-install). <code>naomuse-install --camgen off</code> closes the slot; <code>camgen-install --naomuse-slot off</code> goes back to CamGen's own coturn on 3479.</p>
+
+<h2 id="contentkeys">12. Content keys: unlocking your apps' content</h2>
+<p>The apps are free; your content (recipes, prompts, rules, courses) makes them yours. New content comes as <b>content packs</b>, signed with each app's update key and sealed by tier (basic, advanced, power, and items for one person); a tier key opens that tier. This phone holds the tier keys and hands them to an app by screen codes; your SangamServe can do the same online once you approve.</p>
+<ul>
+  <li><b>Getting the keys here</b>: <span class="path">Settings › Connections › Content keys › Get the keys from SangamServe</span>. This app asks with fresh keys; approve it in SangamServe › Content keys after comparing the 6 digits. The keys are kept sealed in this browser with a key it never lets out.</li>
+  <li><b>Unlocking an app</b>: in the app, Unlock › By your phone; here, <b>Unlock an app</b>. The camera reads the app's request; compare the 6 digits with the Mac's screen (different digits: something else is asking; stop). Pick the tiers; hold this screen up to the Mac's camera.</li>
+  <li><b>Why only that app gets them</b>: the request holds only fresh public keys (P-256 and the post-quantum ML-KEM-768); the answer is sealed to both, so a camera, a recorder or another app seeing everything gets nothing, now or later; it is signed with this device's mesh key, which the app pinned the first time; and it names that app, that Mac and that request, so it can't be used again.</li>
+  <li><b>Sending a pack with no internet</b>: <span class="path">Content keys › Send the … pack</span> shows the newest pack (kept from SangamServe) as moving codes and says which pack it is by sound; on the Mac, Admin › Your content › <b>Receive by screen and sound</b>. The pack is public and signed, so this carries nothing secret; the Mac checks the signature and that the sound and the screen agree.</li>
+  <li><b>Lockdown</b>: an app set to lock down when something interferes ends it only with an answer from a phone it already trusts.</li>
+</ul>
+<p>Who holds what: the tier keys and person keys are made by PublishApps and kept in your Keychain (<code>&lt;app&gt;-pack-keys</code>); <code>publish-apps pack-keys &lt;app&gt;</code> sends them to SangamServe (sealed there); this phone gets them from SangamServe. Each app keeps what it was given sealed with its own content key (in the Mac's Keychain, through the app's safe storage).</p>
 </main>
 </body>
 </html>

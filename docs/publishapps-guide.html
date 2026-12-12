@@ -28,7 +28,7 @@
 <main>
 <h1>PublishApps: building and publishing every app</h1>
 <p class="mut">One tool builds, checks and publishes every app and server from this Mac: NaoMuse and DriveGen, CamGen, SangamServe, and any you add later. It is its own app (<b>PublishApps.app</b>, Bobworks/PublishApps) with a command line, <code>publish-apps</code>. Each app has a <b>profile</b> saying how it is built and where it goes. For NaoMuse, <code>node tools/release/PublishApps.mjs</code> still works: it hands over to the <code>naomuse</code> profile.</p>
-<ul class="toc"><li><a href="#idea">The idea</a></li><li><a href="#once">Once, before the first time</a></li><li><a href="#run">A run</a></li><li><a href="#where">What goes where</a></li><li><a href="#try">Trying a build first</a></li><li><a href="#when">When each part is built</a></li><li><a href="#options">Options</a></li><li><a href="#checks">The checks</a></li><li><a href="#scramble">Minified and obfuscated</a></li><li><a href="#rules">The guard and the package rules</a></li><li><a href="#backup">The source</a></li><li><a href="#trouble">When something goes wrong</a></li></ul>
+<ul class="toc"><li><a href="#idea">The idea</a></li><li><a href="#once">Once, before the first time</a></li><li><a href="#run">A run</a></li><li><a href="#where">What goes where</a></li><li><a href="#try">Trying a build first</a></li><li><a href="#practice">A whole practice publish (Muse Coach)</a></li><li><a href="#when">When each part is built</a></li><li><a href="#options">Options</a></li><li><a href="#checks">The checks</a></li><li><a href="#scramble">Minified and obfuscated</a></li><li><a href="#rules">The guard and the package rules</a></li><li><a href="#packs">Content packs</a></li><li><a href="#backup">The source</a></li><li><a href="#trouble">When something goes wrong</a></li></ul>
 
 <h2 id="idea">The idea</h2>
 <div class="card ok"><b>Code never goes out as source.</b> What leaves this Mac is built apps (the Mac app, the installer, the Worker image) and the web app <b>minified and obfuscated</b>. The source isn't in any repository on GitHub; NaoMuse's is built from your last local commit, in a throwaway copy, so your folder is never touched.</div>
@@ -61,6 +61,8 @@ node tools/release/PublishApps.mjs [--dry] [--only web]   the same, from here</p
 <h2 id="try">Trying a build first</h2>
 <p>Every run keeps what it built in <code>builds/w&lt;version&gt;/</code> (the newest three). <code>node tools/release/try.mjs</code> serves that DriveGen on port 8090 and its signed feed on 8091, and says how to try the Mac app without touching your own NaoMuse.</p>
 
+<h2 id="practice">A whole practice publish (Muse Coach)</h2>
+<p>Muse Coach’s lesson <b>Try it: publish every app, starting with PublishApps itself</b> (Learn › PublishApps) opens a practice copy of PublishApps and publishes PublishApps, restarts into the copy it installed, then CamGen, NaoMuse, SangamServe and Muse Coach, one by one. The checks, builds, guard and signing are real; GitHub is a folder in the practice copy (a local repository and a stand-in <code>gh</code>) and apps install into a practice Applications folder. What is published now is read from GitHub once (only read), so it does what your run would. The window says <i>Practice copy</i>. It takes a while: every app is really built and tested.</p>
 <h2 id="when">When each part is built</h2>
 <p>A part that is already published (the Mac app's version) or unchanged since its tag (the installer, the Worker image) is left out, with the reason shown. To build it anyway: tick it in the app (<b>build it anyway</b>), or <code>--force mac</code> (from here: <code>--mac</code>, <code>--worker</code>, <code>--installer</code>).</p>
 
@@ -76,6 +78,14 @@ node tools/release/PublishApps.mjs [--dry] [--only web]   the same, from here</p
 <h2 id="rules">The guard and the package rules</h2>
 <div class="card no"><b>The guard</b> looks at everything about to leave and stops the run (nothing published) on: a source file in the website (.py, .go, .ts, package.json, tests), any JavaScript of your own that isn't minified or isn't obfuscated, private keys or tokens, CLAUDE.md, .env, .git, source maps; inside archives, .py source and keys; in the Worker image, the installer's, relay's and stack's source, tools, tests, docs and CLAUDE.md.</div>
 <div class="card tip"><b>The package rules</b> are checked before anything is built: every install runs with <code>--ignore-scripts</code>, no <code>npx</code>, every install has its lockfile, every image's <code>FROM</code> is pinned by digest and its installs skip scripts, the image's build context leaves out what must never ship, and PublishApps' own tools are the locked versions.</div>
+
+<h2 id="packs">Content packs</h2>
+<p>New built-ins (recipes, prompts, rules, courses) for an app, released apart from the app, in tiers, with items for one person and a trial set:</p>
+<ul>
+  <li><code>publish-apps pack &lt;id&gt; &lt;spec.json&gt; --dry</code>: builds the pack from your folders, seals each tier with its key, signs it with the app's update key and checks it as the app will. Without <code>--dry</code> it goes on the release <code>&lt;feed tag&gt;-content</code> (never pruned by the app's feed): <code>content-&lt;id&gt;-&lt;line&gt;.pack.json</code>, which the app's <b>Check for a new pack</b> fetches.</li>
+  <li><code>spec.json</code> (beside the app, never in git): <code>{ "line", "version", "trial": { "tier", "days", "hours" }, "tiers": { name: { kind: folder or file } }, "personal": { name: { kind: … } } }</code>. The trial tier's key travels in the pack (a demo); the others stay in your Keychain (<code>&lt;id&gt;-pack-keys</code>), made the first time.</li>
+  <li><code>publish-apps pack-keys &lt;id&gt; [--url U]</code>: sends the tier keys to your SangamServe, which grants them (Get entitlements online) and passes them to your phone, and the newest pack with them (so the phone can send it to a Mac with no internet, by screen and sound).</li>
+</ul>
 
 <h2 id="backup">The source</h2>
 <p>The source lives only on this Mac. Keep a backup outside git and outside GitHub (an encrypted copy on a drive or in your password manager's storage). <code>node tools/release/backup.mjs</code> makes an encrypted bundle of every branch and commit; copy it to a drive you keep. It is never uploaded: the source doesn't leave this Mac, not even encrypted.</p>

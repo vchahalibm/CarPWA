@@ -1,6 +1,6 @@
 # The prompts in the apps
 
-Every prompt DriveGen and NaoMuse send to a language model, as shipped. Generated from `LLM_PROMPTS` in [js/llm.js](../../js/llm.js) by `node tools/prompts/gen.cjs`; don't edit this file by hand.
+Every prompt DriveGen and NaoMuse send to a language model, as shipped. Generated from [js/builtin/prompts.json](../../js/builtin/prompts.json) by `node tools/prompts/gen.cjs`; don't edit this file by hand.
 
 You can read and change each one in **Settings › Assistant › Prompts** (changes are kept on that device; Reset brings the default back). Words in {braces} listed under a prompt are filled in by the app.
 

@@ -1,6 +1,6 @@
 {
-  "name": "DriveGen",
-  "short_name": "DriveGen",
+  "name": "Sangam Drive",
+  "short_name": "Sangam Drive",
   "description": "A car-friendly dashboard for maps, drive stats, media, messages and a voice assistant.",
   "start_url": "./",
   "scope": "./",

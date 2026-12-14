@@ -1,9 +1,17 @@
 {
   "about": "What Sangam Stage (NaoMuse) and DriveGen ask you to confirm before they do it: Touch ID on the Mac, Face ID or Touch ID through a passkey on the phone, else a password you choose the first time. An act asks each time; not at start. This list is content: you can read it here; a gate can't be turned off.",
   "acts": {
-    "mesh.join": { "label": "Pair with SangamServe or join its mesh", "kind": "act" },
-    "mesh.handover": { "label": "Hand your mesh to SangamServe", "kind": "act" },
-    "meeting.join": { "label": "Join a meeting", "kind": "act" },
-    "meeting.host": { "label": "Host a meeting", "kind": "act" }
+    "mesh.join": {
+      "label": "Pair with SangamServe or join its mesh",
+      "kind": "act"
+    },
+    "meeting.join": {
+      "label": "Join a meeting",
+      "kind": "act"
+    },
+    "meeting.host": {
+      "label": "Host a meeting",
+      "kind": "act"
+    }
   }
 }

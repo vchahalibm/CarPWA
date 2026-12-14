@@ -1,7 +1,7 @@
 {
-  "version": 1013,
+  "version": 1014,
   "vendorHash": "fe7e62a0fbad4a2095f2f52554a5cdc325f5528adcbc8312e4def1e812bbc25e",
-  "commit": "w1013",
+  "commit": "w1014",
   "lazy": {
     "vendor/mediapipe/models/face_landmarker.task": {
       "sha256": "64184e229b263107bc2b804c6625db1341ff2bb731874b0bcc2fe6544e0bc9ff",

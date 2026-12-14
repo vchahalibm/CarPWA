@@ -1,5 +1,5 @@
 {
- "about": "The voice commands NaoMuse comes with. Phrases: {name} captures words, [word] is optional, (a|b) means either. do.fn names an action built into the app. Your edits and your own commands are kept apart.",
+ "about": "The voice commands Sangam Stage comes with. Phrases: {name} captures words, [word] is optional, (a|b) means either. do.fn names an action built into the app. Your edits and your own commands are kept apart.",
  "commands": [
   {
    "id": "nav.home",

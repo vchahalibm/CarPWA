@@ -1845,6 +1845,24 @@ table.bench small{color:var(--text-2)}
 
 /* Attention (the shared view, vendor/bobworks/attention-view.js), in NaoMuse's colours */
 .nm-attention { --sa-panel: var(--surface); --sa-ink: var(--text); --sa-dim: var(--text-2); --sa-line: var(--sep); --sa-accent: var(--accent); --sa-chip: var(--surface-2); display: block; padding: 4px 18px 28px; }
+/* Attention › Choreograph (js/choreo.js): the shared screen (vendor/bobworks/choreo-view.js) in NaoMuse's colours, and the meeting buttons */
+.nm-choreo-pane { padding: 4px 18px 28px; display: grid; gap: 12px; }
+.nm-choreo-pane[hidden] { display: none; }
+.nm-choreo.chv { --bg: transparent; --card: var(--surface); --line: var(--sep); --ink: var(--text); --dim: var(--text-2); --acc: var(--accent); --ok: var(--green); --warn: var(--orange); --bad: var(--red); padding: 0; font-size: 14px; }
+.nm-choreo[hidden] { display: none !important; }
+/* (NaoMuse's own .row, .chip, .ev, .stat and .empty must not reach into the shared view: it styles them itself) */
+.nm-choreo .row { padding: 0; min-height: 0; width: auto; gap: 10px; }
+.nm-choreo .row + .row::before { content: none; }
+.nm-choreo .chip { min-height: 0; padding: 2px 8px; font-size: 11px; font-weight: 500; gap: 5px; background: transparent; color: var(--text-2); }
+.nm-choreo .ev { display: block; margin-top: 0; padding-left: 11px; }
+.nm-choreo .ev b { white-space: normal; font-size: inherit; }
+.nm-choreo .ev span { white-space: nowrap; }
+.nm-choreo .stat span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.nm-choreo .empty { display: block; flex: none; font-size: 13px; }
+.ch-meet { background: var(--surface); border-radius: 18px; padding: 12px 16px 4px; }
+.ch-meet-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.ch-meet-row b { font-size: 17px; }
+.ch-meet-row input { flex: 1; min-width: 220px; min-height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; }
 
 /* SangamServe's screens from another Mac (js/sangam.js openScreens): over everything, its own page in a frame */
 .sg-screens { position: fixed; inset: 0; z-index: 9000; display: flex; flex-direction: column; background: var(--bg, #111); }

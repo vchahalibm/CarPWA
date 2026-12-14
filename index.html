@@ -198,10 +198,14 @@
       <div class="app-body scroll" id="meshBody"></div>
     </section>
 
-    <!-- Attention (js/sangam.js view(): the shared <sangam-attention>, from SangamServe) -->
+    <!-- Attention (js/sangam.js view(): the shared <sangam-attention>, from SangamServe) and Choreograph (js/choreo.js: the
+         shared Choreograph screen, from SangamServe, and your Join / Host / Leave buttons) -->
     <section class="view" id="view-attention">
-      <header class="app-header"><h1>Attention</h1></header>
-      <div class="app-body scroll"><div class="se-note" id="attentionNote" hidden></div><sangam-attention id="attentionView" no-title hours="96" class="nm-attention"></sangam-attention></div>
+      <header class="app-header"><h1>Attention</h1><div class="seg" id="attnSeg"><button data-attn="attention" class="on">Needs you</button><button data-attn="choreo">Choreograph</button></div></header>
+      <div class="app-body scroll">
+        <div id="attnPane"><div class="se-note" id="attentionNote" hidden></div><sangam-attention id="attentionView" no-title hours="96" class="nm-attention"></sangam-attention></div>
+        <div id="choreoPane" class="nm-choreo-pane" hidden><div class="ch-meet" id="choreoMeet"></div><div class="se-note" id="choreoNote" hidden></div><div id="choreoView" class="nm-choreo"></div></div>
+      </div>
     </section>
 
     <!-- Placeholder -->
@@ -339,7 +343,10 @@
 <script src="vendor/bobworks/pipeline.js"></script>
 <script src="vendor/bobworks/attention-view.js"></script>
 <script src="js/watch.js"></script>
+<script src="js/gate.js"></script>
 <script src="js/sangam.js"></script>
+<script src="js/sisters.js"></script>
+<script src="js/choreo.js"></script>
 <script src="js/muse.js"></script>
 <script src="js/room.js"></script>
 <script src="js/roomdemo.js"></script>

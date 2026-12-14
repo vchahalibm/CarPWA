@@ -1,5 +1,5 @@
 {
- "about": "The prompts NaoMuse comes with (Settings › Assistant › Prompts): {name} is filled in by the app; {brand} is the app’s name. Yours (changed) are kept apart and used instead; Reset brings these back.",
+ "about": "The prompts Sangam Stage comes with (Settings › Assistant › Prompts): {name} is filled in by the app; {brand} is the app’s name. Yours (changed) are kept apart and used instead; Reset brings these back.",
  "prompts": {
   "card": {
    "name": "Result cards",
